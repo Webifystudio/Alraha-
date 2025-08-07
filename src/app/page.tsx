@@ -9,58 +9,55 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { MountainIcon } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center p-4">
-      <div className="absolute right-4 top-4 md:right-8 md:top-8">
-        <ThemeToggle />
-      </div>
-      <Card className="w-full max-w-md shadow-2xl">
-        <CardHeader className="text-center space-y-4 pt-8">
-          <CardTitle className="font-headline text-4xl">Al Raha</CardTitle>
-          <CardDescription>
-            Welcome back! Please enter your credentials to continue.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="p-8">
-          <form className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="name@example.com"
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">Password</Label>
-                <a
-                  href="#"
-                  className="ml-auto inline-block text-sm text-[hsl(var(--accent))] hover:text-primary underline-offset-4 hover:underline"
-                >
-                  Forgot password?
-                </a>
+    <div className="flex flex-col min-h-dvh">
+      <header className="px-4 lg:px-6 h-14 flex items-center">
+        <Link href="#" className="flex items-center justify-center" prefetch={false}>
+          <MountainIcon className="h-6 w-6" />
+          <span className="sr-only">Al Raha</span>
+        </Link>
+        <nav className="ml-auto flex gap-4 sm:gap-6">
+          <ThemeToggle />
+        </nav>
+      </header>
+      <main className="flex-1 flex flex-col items-center justify-center p-4">
+        <div className="w-full max-w-md mx-auto">
+          <Card className="border-0 shadow-none sm:border sm:shadow-lg">
+            <CardHeader className="text-center space-y-2">
+              <CardTitle className="text-3xl font-bold">Welcome back</CardTitle>
+              <CardDescription>Enter your email below to login to your account</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" placeholder="m@example.com" required />
               </div>
-              <Input id="password" type="password" required />
-            </div>
-            <Button type="submit" className="w-full !mt-8 h-12 text-base">
-              Sign In
-            </Button>
-            <p className="text-center text-sm text-muted-foreground pt-4">
-              Don&apos;t have an account?{" "}
-              <a
-                href="#"
-                className="text-[hsl(var(--accent))] hover:text-primary underline-offset-4 hover:underline"
-              >
+              <div className="space-y-2">
+                <div className="flex items-center">
+                  <Label htmlFor="password">Password</Label>
+                  <Link href="#" className="ml-auto inline-block text-sm underline" prefetch={false}>
+                    Forgot your password?
+                  </Link>
+                </div>
+                <Input id="password" type="password" required />
+              </div>
+              <Button type="submit" className="w-full">
+                Login
+              </Button>
+            </CardContent>
+            <div className="mt-4 text-center text-sm">
+              Don&apos;t have an account?{""}
+              <Link href="#" className="underline" prefetch={false}>
                 Sign up
-              </a>
-            </p>
-          </form>
-        </CardContent>
-      </Card>
-    </main>
+              </Link>
+            </div>
+          </Card>
+        </div>
+      </main>
+    </div>
   );
 }
