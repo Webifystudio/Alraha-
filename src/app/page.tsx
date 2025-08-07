@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, MountainIcon, Paperclip, Check } from "lucide-react";
+import { Menu, MountainIcon, Paperclip, Check, Star, Code, Brush, Building, Search, Headset } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -153,7 +153,7 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
-                <h2 className="text-3xl md:text-4xl font-bold">About <span className="text-primary">AL RAHA</span></h2>
+                <h2 className="text-3xl md:text-4xl font-bold">About <span className="text-accent">AL RAHA</span></h2>
                 <p className="text-lg text-gray-600 dark:text-gray-400">
                   Naseem Al Raha Documents Clearing is a trusted civil company based in Dubai, operating since 1994 with a valid trade license (No. 235513) issued by the Dubai Department of Economy and Tourism. Specializing in document clearing, photocopying, typing, and printing services, the company also holds permits for additional activities, including internet services and media distribution.
                 </p>
@@ -193,6 +193,29 @@ export default function Home() {
                   data-ai-hint="teamwork dark"
                 />
               </div>
+            </div>
+          </div>
+        </section>
+        <section id="testimonials" className="py-20 bg-gray-50 dark:bg-gray-950/90">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h2 className="text-3xl md:text-4xl font-bold">What Our Clients Say</h2>
+              <div className="flex justify-center items-center my-8">
+                <div className="flex text-yellow-400">
+                  <Star className="h-8 w-8 fill-current" />
+                  <Star className="h-8 w-8 fill-current" />
+                  <Star className="h-8 w-8 fill-current" />
+                  <Star className="h-8 w-8 fill-current" />
+                  <Star className="h-8 w-8 fill-current" />
+                </div>
+                <p className="ml-4 text-2xl font-bold">5.0</p>
+              </div>
+              <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
+                Based on 50+ reviews
+              </p>
+              <Button asChild className="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg pointer-events-auto">
+                <Link href="/testimonials">View what our client says</Link>
+              </Button>
             </div>
           </div>
         </section>
