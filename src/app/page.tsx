@@ -1,9 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, MountainIcon } from "lucide-react";
+import { Menu, MountainIcon, Code, Paperclip, Brush, Building, Search, Headset, Star, Check } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+
+const ServiceCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
+    <div className="service-card bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-2">
+        <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 text-2xl">
+            {icon}
+        </div>
+        <h3 className="text-xl font-bold mb-3">{title}</h3>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">{description}</p>
+        <Link href={href} className="text-blue-600 dark:text-blue-400 font-medium inline-flex items-center">
+            Learn more
+        </Link>
+    </div>
+);
 
 export default function Home() {
   return (
@@ -21,9 +34,6 @@ export default function Home() {
               </Button>
               <Button variant="ghost" asChild>
                 <Link href="#services">Services</Link>
-              </Button>
-              <Button variant="ghost" asChild>
-                <Link href="#about">About</Link>
               </Button>
               <Button variant="ghost" asChild>
                 <Link href="#contact">Contact Us</Link>
@@ -55,12 +65,6 @@ export default function Home() {
                             className="text-muted-foreground hover:text-primary"
                         >
                             Services
-                        </Link>
-                        <Link
-                            href="#about"
-                            className="text-muted-foreground hover:text-primary"
-                        >
-                            About
                         </Link>
                         <Link
                             href="#contact"
@@ -128,6 +132,22 @@ export default function Home() {
                     </div>
                 </div>
             </div>
+        </section>
+        <section id="services" className="py-20 bg-gray-50 dark:bg-gray-950/90">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+                <h2 className="text-3xl md:text-4xl font-bold">Our <span className="text-primary">Services</span></h2>
+                <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">We offer comprehensive digital solutions to help your business grow.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <ServiceCard 
+                    icon={<Paperclip />}
+                    title="Visa"
+                    description="We handle various visa services including family visas and baby visas."
+                    href="/visa"
+                />
+            </div>
+          </div>
         </section>
       </main>
     </div>
