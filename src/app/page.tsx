@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -154,9 +155,9 @@ export default function Home() {
         <section id="about" className="py-20 bg-white dark:bg-gray-900/90">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid md:grid-cols-2 gap-12 items-center">
-                    <div className="space-y-6 text-center md:text-left">
+                    <div className="space-y-6">
                         <h2 className="text-3xl md:text-4xl font-bold text-center">About <span className="text-primary">AL RAHA</span></h2>
-                        <div className="text-lg text-gray-600 dark:text-gray-400 max-w-prose mx-auto md:mx-0">
+                        <div className="text-lg text-gray-600 dark:text-gray-400 max-w-prose mx-auto">
                             <p>
                                 Naseem Al Raha Documents Clearing is a trusted civil company based in Dubai, operating since 1994 with a valid trade license (No. 235513) issued by the Dubai Department of Economy and Tourism. Specializing in document clearing, photocopying, typing, and printing services, the company also holds permits for additional activities, including internet services and media distribution.
                             </p>
@@ -164,7 +165,7 @@ export default function Home() {
                                 As a long-standing member of the Dubai Chamber of Commerce (Membership No. 31704), Al Raha adheres to UAE regulations, ensuring reliable and compliant services. Located in Al Bada’a, the company serves clients with efficiency and professionalism, backed by a certified e-document system for verification.
                             </p>
                         </div>
-                        <ul className="space-y-4 inline-block text-left">
+                        <ul className="space-y-4 max-w-prose mx-auto">
                             <li className="flex items-center">
                                 <Check className="h-6 w-6 text-primary mr-3" />
                                 <span className="text-lg">Transparent Pricing</span>
