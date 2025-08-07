@@ -5,16 +5,18 @@ import { Menu, MountainIcon, Paperclip, Check, Star, Code, Brush, Building, Sear
 import Link from "next/link";
 import Image from "next/image";
 
-const ServiceCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href: string }) => (
+const ServiceCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href?: string }) => (
     <div className="service-card bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-2">
         <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 text-2xl">
             {icon}
         </div>
         <h3 className="text-xl font-bold mb-3">{title}</h3>
         <p className="text-gray-600 dark:text-gray-400 mb-4">{description}</p>
-        <Link href={href} className="text-blue-600 dark:text-blue-400 font-medium inline-flex items-center">
-            Learn more
-        </Link>
+        {href && (
+            <Link href={href} className="text-blue-600 dark:text-blue-400 font-medium inline-flex items-center">
+                Learn more
+            </Link>
+        )}
     </div>
 );
 
@@ -153,7 +155,7 @@ export default function Home() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                     <div className="space-y-6 text-center md:text-left">
-                        <h2 className="text-3xl md:text-4xl font-bold">About <span className="text-accent">AL RAHA</span></h2>
+                        <h2 className="text-3xl md:text-4xl font-bold text-center">About <span className="text-primary">AL RAHA</span></h2>
                         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-prose mx-auto md:mx-0">
                             Naseem Al Raha Documents Clearing is a trusted civil company based in Dubai, operating since 1994 with a valid trade license (No. 235513) issued by the Dubai Department of Economy and Tourism. Specializing in document clearing, photocopying, typing, and printing services, the company also holds permits for additional activities, including internet services and media distribution.
                         </p>
