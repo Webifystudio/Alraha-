@@ -156,12 +156,14 @@ export default function Home() {
                 <div className="grid md:grid-cols-2 gap-12 items-center">
                     <div className="space-y-6 text-center md:text-left">
                         <h2 className="text-3xl md:text-4xl font-bold text-center">About <span className="text-primary">AL RAHA</span></h2>
-                        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-prose mx-auto md:mx-0">
-                            Naseem Al Raha Documents Clearing is a trusted civil company based in Dubai, operating since 1994 with a valid trade license (No. 235513) issued by the Dubai Department of Economy and Tourism. Specializing in document clearing, photocopying, typing, and printing services, the company also holds permits for additional activities, including internet services and media distribution.
-                        </p>
-                        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-prose mx-auto md:mx-0">
-                            As a long-standing member of the Dubai Chamber of Commerce (Membership No. 31704), Al Raha adheres to UAE regulations, ensuring reliable and compliant services. Located in Al Bada’a, the company serves clients with efficiency and professionalism, backed by a certified e-document system for verification.
-                        </p>
+                        <div className="text-lg text-gray-600 dark:text-gray-400 max-w-prose mx-auto md:mx-0">
+                            <p>
+                                Naseem Al Raha Documents Clearing is a trusted civil company based in Dubai, operating since 1994 with a valid trade license (No. 235513) issued by the Dubai Department of Economy and Tourism. Specializing in document clearing, photocopying, typing, and printing services, the company also holds permits for additional activities, including internet services and media distribution.
+                            </p>
+                            <p className="mt-4">
+                                As a long-standing member of the Dubai Chamber of Commerce (Membership No. 31704), Al Raha adheres to UAE regulations, ensuring reliable and compliant services. Located in Al Bada’a, the company serves clients with efficiency and professionalism, backed by a certified e-document system for verification.
+                            </p>
+                        </div>
                         <ul className="space-y-4 inline-block text-left">
                             <li className="flex items-center">
                                 <Check className="h-6 w-6 text-primary mr-3" />
