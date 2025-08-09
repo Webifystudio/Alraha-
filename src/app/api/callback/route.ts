@@ -29,7 +29,15 @@ export async function GET(request: NextRequest) {
       }),
     });
 
-    const data = await response.json();
+    let data;
+    try {
+      data = await response.json();
+    } catch (error) {
+        const text = await response.text();
+        console.error('Failed to parse JSON response:', text);
+        throw new Error(`Failed to parse response from token endpoint. Status: ${response.status}. Body: ${text}`);
+    }
+
 
     if (!response.ok) {
       throw new Error(data.error_description || 'Failed to fetch access token');
@@ -49,6 +57,7 @@ export async function GET(request: NextRequest) {
 
     return responseRedirect;
   } catch (error: any) {
+    console.error('Error in callback route:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
