@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, MountainIcon, Paperclip, Check, Star, Code, Brush, Building, Search, Headset } from "lucide-react";
+import { Menu, MountainIcon, Paperclip, Check, Star } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -151,55 +151,6 @@ export default function Home() {
                 />
             </div>
           </div>
-        </section>
-        <section id="about" className="py-20 bg-white dark:bg-gray-900/90">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid md:grid-cols-2 gap-12 items-center">
-                    <div className="space-y-6">
-                        <h2 className="text-3xl md:text-4xl font-bold text-center">About <span className="text-primary">AL RAHA</span></h2>
-                        <div className="text-lg text-gray-600 dark:text-gray-400 max-w-prose mx-auto">
-                            <p>
-                                Naseem Al Raha Documents Clearing is a trusted civil company based in Dubai, operating since 1994 with a valid trade license (No. 235513) issued by the Dubai Department of Economy and Tourism. Specializing in document clearing, photocopying, typing, and printing services, the company also holds permits for additional activities, including internet services and media distribution.
-                            </p>
-                            <p className="mt-4">
-                                As a long-standing member of the Dubai Chamber of Commerce (Membership No. 31704), Al Raha adheres to UAE regulations, ensuring reliable and compliant services. Located in Al Bada’a, the company serves clients with efficiency and professionalism, backed by a certified e-document system for verification.
-                            </p>
-                        </div>
-                        <ul className="space-y-4 max-w-prose mx-auto">
-                            <li className="flex items-center">
-                                <Check className="h-6 w-6 text-primary mr-3" />
-                                <span className="text-lg">Transparent Pricing</span>
-                            </li>
-                            <li className="flex items-center">
-                                <Check className="h-6 w-6 text-primary mr-3" />
-                                <span className="text-lg">Agile Methodology</span>
-                            </li>
-                            <li className="flex items-center">
-                                <Check className="h-6 w-6 text-primary mr-3" />
-                                <span className="text-lg">Certified Experts</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div className="flex justify-center">
-                        <Image
-                            src="https://illustrations.popsy.co/white/team-work.svg"
-                            alt="About us illustration"
-                            width={500}
-                            height={500}
-                            className="dark:hidden"
-                            data-ai-hint="teamwork illustration"
-                        />
-                        <Image
-                            src="https://illustrations.popsy.co/slate/team-work.svg"
-                            alt="About us illustration"
-                            width={500}
-                            height={500}
-                            className="hidden dark:block"
-                            data-ai-hint="teamwork dark"
-                        />
-                    </div>
-                </div>
-            </div>
         </section>
         <section id="testimonials" className="py-20 bg-gray-50 dark:bg-gray-950/90">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
