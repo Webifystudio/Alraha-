@@ -19,24 +19,16 @@ export function MatrixLoginButton() {
   const from = searchParams.get('from');
   
   const handleLogin = () => {
-    const clientId = 'cid_428c0433a8d6414198b4c53e3d5e4efe';
-    const redirectUri = `${window.location.origin}/api/callback`;
-    const scope = 'identify email';
-    const responseType = 'code';
-
-    const params = new URLSearchParams({
-      client_id: clientId,
-      redirect_uri: redirectUri,
-      response_type: responseType,
-      scope: scope,
-    });
-
+    // This is the static URL provided by the user.
+    const authUrl = "https://mtx-tech.vercel.app/oauth/authorize?client_id=cid_428c0433a8d6414198b4c53e3d5e4efe&redirect_uri=https%3A%2F%2F9000-firebase-studio-1754573709349.cluster-44kx2eiocbhe2tyk3zoyo3ryuo.cloudworkstations.dev%2Fapi%2Fcallback&response_type=code&scope=identify+email";
+    
+    // We can still add the 'from' parameter to the state if it exists.
+    const url = new URL(authUrl);
     if (from) {
-      params.set('state', from);
+      url.searchParams.set('state', from);
     }
 
-    const authUrl = `https://federation.mtx-dev.com/oauth/authorize?${params.toString()}`;
-    window.location.href = authUrl;
+    window.location.href = url.toString();
   };
 
   return (
