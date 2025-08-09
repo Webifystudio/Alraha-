@@ -1,0 +1,51 @@
+
+import { NextRequest, NextResponse } from 'next/server';
+
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const code = searchParams.get('code');
+
+  if (!code) {
+    return NextResponse.json({ error: 'No code provided' }, { status: 400 });
+  }
+
+  const clientId = 'cid_428c0433a8d6414198b4c53e3d5e4efe';
+  const clientSecret = 'csec_d5ee261603ee437a91cf26e550010234';
+  const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/api/callback`;
+
+  try {
+    const response = await fetch('https://federation.mtx-dev.com/oauth/token', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: new URLSearchParams({
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: redirectUri,
+        client_id: clientId,
+        client_secret: clientSecret,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error_description || 'Failed to fetch access token');
+    }
+
+    const { access_token, expires_in } = data;
+
+    const responseRedirect = NextResponse.redirect(new URL('/admin', request.url));
+    responseRedirect.cookies.set('mx_access_token', access_token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV !== 'development',
+      maxAge: expires_in,
+      path: '/',
+    });
+
+    return responseRedirect;
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
