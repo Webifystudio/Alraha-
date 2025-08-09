@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get('code');
+  const from = searchParams.get('from');
 
   if (!code) {
     return NextResponse.json({ error: 'No code provided' }, { status: 400 });
@@ -36,7 +37,9 @@ export async function GET(request: NextRequest) {
 
     const { access_token, expires_in } = data;
 
-    const responseRedirect = NextResponse.redirect(new URL('/admin', request.url));
+    const redirectUrl = from ? new URL(from, request.url) : new URL('/admin', request.url);
+
+    const responseRedirect = NextResponse.redirect(redirectUrl);
     responseRedirect.cookies.set('mx_access_token', access_token, {
       httpOnly: true,
       secure: process.env.NODE_ENV !== 'development',
