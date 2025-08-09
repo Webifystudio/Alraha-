@@ -29,15 +29,15 @@ export async function GET(request: NextRequest) {
       }),
     });
 
+    const responseText = await response.text();
     let data;
-    try {
-      data = await response.json();
-    } catch (error) {
-        const text = await response.text();
-        console.error('Failed to parse JSON response:', text);
-        throw new Error(`Failed to parse response from token endpoint. Status: ${response.status}. Body: ${text}`);
-    }
 
+    try {
+      data = JSON.parse(responseText);
+    } catch (error) {
+      console.error('Failed to parse JSON response:', responseText);
+      throw new Error(`Failed to parse response from token endpoint. Status: ${response.status}. Body: ${responseText}`);
+    }
 
     if (!response.ok) {
       throw new Error(data.error_description || 'Failed to fetch access token');
