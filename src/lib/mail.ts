@@ -22,7 +22,7 @@ export async function sendContactEmail(data: ContactFormData) {
     service: 'gmail',
     auth: {
       user: 'matrixnetwork@gmail.com', // Replace with process.env.GMAIL_USER
-      pass: 'xeio wrhp psik ocvl',      // Replace with process.env.GMAIL_APP_PASS
+      pass: 'lqcs yxso hqki zqmg',      // Replace with process.env.GMAIL_APP_PASS
     },
   });
 
@@ -38,5 +38,10 @@ export async function sendContactEmail(data: ContactFormData) {
            <p>${message}</p>`,
   };
 
-  await transporter.sendMail(mailOptions);
+  try {
+    await transporter.sendMail(mailOptions);
+  } catch (error) {
+    console.error('Failed to send email:', error);
+    throw new Error('Failed to send email.');
+  }
 }
