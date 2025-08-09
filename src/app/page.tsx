@@ -2,9 +2,13 @@
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, MountainIcon, Paperclip, Check, Star } from "lucide-react";
+import { Menu, MountainIcon, Paperclip, Star } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 const ServiceCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href?: string }) => (
     <div className="service-card bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-2">
@@ -175,7 +179,38 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section id="contact" className="py-20 bg-white dark:bg-gray-900/90">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold">Contact <span className="text-primary">Us</span></h2>
+              <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Have a question or want to work together? Send us a message.</p>
+            </div>
+            <Card className="max-w-2xl mx-auto">
+              <CardContent className="pt-6">
+                <form className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="name">Name</Label>
+                      <Input id="name" placeholder="Enter your name" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input id="email" type="email" placeholder="Enter your email" />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="message">Message</Label>
+                    <Textarea id="message" placeholder="Enter your message" className="min-h-[120px]" />
+                  </div>
+                  <Button type="submit" size="lg" className="w-full">Send Message</Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
       </main>
     </div>
   );
 }
+
+    
