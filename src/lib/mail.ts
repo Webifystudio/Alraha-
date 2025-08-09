@@ -17,12 +17,13 @@ export async function sendContactEmail(data: ContactFormData) {
 
   // IMPORTANT: It is not recommended to hardcode credentials in your code.
   // Use environment variables instead.
-  // For example, process.env.GMAIL_USER and process.env.GMAIL_APP_PASS
   const transporter = nodemailer.createTransport({
-    service: 'gmail',
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true, // use SSL
     auth: {
-      user: 'matrixnetwork@gmail.com', // Replace with process.env.GMAIL_USER
-      pass: 'zshx xptx qqha msau',      // Replace with process.env.GMAIL_APP_PASS
+      user: 'matrixnetwork@gmail.com',
+      pass: 'zshx xptx qqha msau',
     },
   });
 
