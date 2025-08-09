@@ -15,10 +15,7 @@ const MatrixIcon = () => (
 
 export function MatrixLoginButton() {
   const handleLogin = () => {
-    const clientId = 'cid_428c0433a8d6414198b4c53e3d5e4efe';
-    const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/api/callback`;
-    const scope = 'openid profile email';
-    const authUrl = `https://federation.mtx-dev.com/oauth/authorize?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}&scope=${scope}`;
+    const authUrl = `https://mtx-tech.vercel.app/oauth/authorize?client_id=cid_428c0433a8d6414198b4c53e3d5e4efe&redirect_uri=https%3A%2F%2F9000-firebase-studio-1754573709349.cluster-44kx2eiocbhe2tyk3zoyo3ryuo.cloudworkstations.dev%2Fadmin%2Flogin&response_type=code&scope=identify+email`;
     window.location.href = authUrl;
   };
 
