@@ -22,7 +22,7 @@ export async function sendContactEmail(data: ContactFormData) {
     service: 'gmail',
     auth: {
       user: 'matrixnetwork@gmail.com', // Replace with process.env.GMAIL_USER
-      pass: 'lqcs yxso hqki zqmg',      // Replace with process.env.GMAIL_APP_PASS
+      pass: 'zshx xptx qqha msau',      // Replace with process.env.GMAIL_APP_PASS
     },
   });
 
