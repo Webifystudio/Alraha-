@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get('code');
-  const from = searchParams.get('from');
+  const from = searchParams.get('state'); // The 'from' path is passed in the 'state' parameter
 
   if (!code) {
     return NextResponse.json({ error: 'No code provided' }, { status: 400 });
@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
 
   const clientId = 'cid_428c0433a8d6414198b4c53e3d5e4efe';
   const clientSecret = 'csec_d5ee261603ee437a91cf26e550010234';
-  const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/api/callback`;
+  const redirectUri = `${new URL(request.url).origin}/api/callback`;
 
   try {
     const response = await fetch('https://federation.mtx-dev.com/oauth/token', {
