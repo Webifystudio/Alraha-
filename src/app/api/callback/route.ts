@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   const redirectUri = `${new URL(request.url).origin}/api/callback`;
 
   try {
-    const response = await fetch('https://federation.mtx-dev.com/oauth/token', {
+    const response = await fetch('https://mtx-tech.vercel.app/api/oauth/token', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',

@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
     if (accessToken) {
         // This part is optional but recommended: revoke the token with the provider
         try {
-            await fetch('https://federation.mtx-dev.com/oauth/revoke', {
+            await fetch('https://mtx-tech.vercel.app/api/oauth/revoke', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams({

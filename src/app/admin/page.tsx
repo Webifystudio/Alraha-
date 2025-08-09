@@ -20,7 +20,7 @@ import {
 
 async function getUserInfo(accessToken: string) {
   try {
-    const response = await fetch('https://federation.mtx-dev.com/oauth/userinfo', {
+    const response = await fetch('https://mtx-tech.vercel.app/api/oauth/userinfo', {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
