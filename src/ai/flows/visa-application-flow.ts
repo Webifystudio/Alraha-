@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI flow for handling a user's visa application via chat.
@@ -9,12 +10,17 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { sendVisaApplicationEmail } from '@/lib/mail';
+import { Message, Part } from 'genkit';
 
 // Define the initial state and schemas
 const VisaApplicationStateSchema = z.object({
   messages: z.array(z.object({
-    role: z.enum(['user', 'model']),
-    content: z.string(),
+    role: z.enum(['user', 'model', 'tool']),
+    content: z.array(z.object({
+        text: z.string().optional(),
+        toolRequest: z.any().optional(),
+        toolResponse: z.any().optional(),
+    })),
   })),
   userName: z.string().optional(),
   userEmail: z.string().optional(),
@@ -56,22 +62,74 @@ const visaChatPrompt = ai.definePrompt({
 `,
 });
 
+function toGenkitMessage(message: VisaApplicationState['messages'][number]): Message {
+    return new Message(message.role, message.content.map(part => {
+        if (part.text) return { text: part.text };
+        if (part.toolRequest) return { toolRequest: part.toolRequest };
+        if (part.toolResponse) return { toolResponse: part.toolResponse };
+        return { text: '' };
+    }));
+}
+
+function fromGenkitMessage(message: Message): VisaApplicationState['messages'][number] {
+    return {
+        role: message.role,
+        content: message.content.map(part => ({
+            text: part.text,
+            toolRequest: part.toolRequest,
+            toolResponse: part.toolResponse,
+        }))
+    };
+}
+
+
 // The main flow function
 export async function visaApplicationFlow(
   state: VisaApplicationState,
   text: string
 ): Promise<VisaApplicationState> {
-  const userMessage = { role: 'user' as const, content: text };
+  const userMessage = { role: 'user' as const, content: [{ text }] };
   const history = [...state.messages, userMessage];
 
-  const { output } = await visaChatPrompt(history);
+  const genkitHistory = history.map(toGenkitMessage);
+  const { output } = await visaChatPrompt(genkitHistory);
+  
+  if (!output) {
+      return state;
+  }
 
-  const newMessages = output?.message ? [output.message] : [];
+  const newHistory = [...history, fromGenkitMessage(output)];
+
+  if (output.content.some(part => part.toolRequest)) {
+      const toolRequest = output.content.find(part => part.toolRequest)!.toolRequest!;
+      if (toolRequest.name === 'sendApplicationEmail') {
+          const result = await sendApplicationEmailTool(toolRequest.input);
+          const toolResponseMessage = {
+              role: 'tool' as const,
+              content: [{
+                  toolResponse: {
+                      name: 'sendApplicationEmail',
+                      output: result
+                  }
+              }]
+          };
+
+          const finalHistory = [...newHistory, toolResponseMessage];
+          const finalGenkitHistory = finalHistory.map(toGenkitMessage);
+          
+          const finalResponse = await visaChatPrompt(finalGenkitHistory);
+
+          if (finalResponse.output) {
+              return {
+                  ...state,
+                  messages: [...finalHistory, fromGenkitMessage(finalResponse.output)]
+              };
+          }
+      }
+  }
 
   return {
     ...state,
-    messages: [...history, ...newMessages],
-    // Note: A more robust implementation would update userName, userEmail, and status
-    // based on the conversation, but this simple version relies on the prompt and tool.
+    messages: newHistory
   };
 }

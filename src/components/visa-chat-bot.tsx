@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -7,18 +8,23 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { continueVisaApplication, VisaApplicationState } from '@/actions/visa-actions';
 import { Send, Bot, User, CornerDownLeft, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Part } from 'genkit';
 
-interface ChatMessage {
-  role: 'user' | 'model';
-  content: string;
-}
+type ChatMessage = VisaApplicationState['messages'][number];
 
 const initialMessages: ChatMessage[] = [
     {
         role: 'model',
-        content: "Hello! I'm Al Raha AI, your personal assistant for visa applications. Are you ready to begin your Family Visa application process?",
+        content: [{ text: "Hello! I'm Al Raha AI, your personal assistant for visa applications. Are you ready to begin your Family Visa application process?" }],
     }
 ];
+
+function getMessageText(message: ChatMessage): string {
+    return message.content
+        .map(part => part.text)
+        .filter(Boolean)
+        .join('\n');
+}
 
 export const VisaChatBot = () => {
   const [state, setState] = useState<VisaApplicationState>({
@@ -48,15 +54,14 @@ export const VisaChatBot = () => {
 
     setIsLoading(true);
     
-    // Optimistically update the UI with the user's message
-    setState(prevState => ({
-      ...prevState,
-      messages: [...prevState.messages, { role: 'user', content: input }],
-    }));
+    // Create a history with the new user message
+    const newHistory: ChatMessage[] = [...state.messages, { role: 'user', content: [{ text: input }] }];
+    setState(prevState => ({ ...prevState, messages: newHistory }));
+
     const currentInput = input;
     setInput('');
 
-    const newState = await continueVisaApplication(state, currentInput);
+    const newState = await continueVisaApplication({ ...state, messages: state.messages }, currentInput);
     setState(newState);
     setIsLoading(false);
   };
@@ -72,28 +77,33 @@ export const VisaChatBot = () => {
       </div>
       <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
         <div className="space-y-4">
-          {state.messages.map((msg, index) => (
-            <div
-              key={index}
-              className={cn(
-                'flex items-end gap-2',
-                msg.role === 'user' ? 'justify-end' : 'justify-start'
-              )}
-            >
-                {msg.role === 'model' && <Bot className="h-6 w-6 text-primary shrink-0" />}
+          {state.messages.filter(msg => msg.role !== 'tool').map((msg, index) => {
+             const textContent = getMessageText(msg);
+             if (!textContent) return null;
+
+             return (
                 <div
-                    className={cn(
-                    'p-3 rounded-lg max-w-xs md:max-w-md break-words',
-                    msg.role === 'user'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-muted'
-                    )}
+                key={index}
+                className={cn(
+                    'flex items-end gap-2',
+                    msg.role === 'user' ? 'justify-end' : 'justify-start'
+                )}
                 >
-                    {msg.content}
-              </div>
-               {msg.role === 'user' && <User className="h-6 w-6 text-muted-foreground shrink-0" />}
-            </div>
-          ))}
+                    {msg.role === 'model' && <Bot className="h-6 w-6 text-primary shrink-0" />}
+                    <div
+                        className={cn(
+                        'p-3 rounded-lg max-w-xs md:max-w-md break-words',
+                        msg.role === 'user'
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-muted'
+                        )}
+                    >
+                        {textContent}
+                </div>
+                {msg.role === 'user' && <User className="h-6 w-6 text-muted-foreground shrink-0" />}
+                </div>
+             )
+          })}
            {isLoading && (
               <div className="flex items-end gap-2 justify-start">
                   <Bot className="h-6 w-6 text-primary shrink-0" />
