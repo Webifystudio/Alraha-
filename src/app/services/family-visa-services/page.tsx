@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ArrowLeft, CheckCircle, ShieldCheck, Users } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -90,8 +90,8 @@ export default function FamilyVisaPage() {
                  <div className="grid md:grid-cols-3 gap-8">
                      <div className="p-6 bg-background rounded-lg shadow-md">
                         <h3 className="font-bold text-primary text-4xl mb-4">1</h3>
-                        <h4 className="font-semibold text-xl mb-2">AI-Powered Application</h4>
-                        <p className="text-muted-foreground">Start your application by chatting with our AI assistant. It's quick, easy, and available 24/7.</p>
+                        <h4 className="font-semibold text-xl mb-2">Guided Application</h4>
+                        <p className="text-muted-foreground">Start your application with our guided chat bot. It's quick, easy, and available 24/7.</p>
                      </div>
                       <div className="p-6 bg-background rounded-lg shadow-md">
                         <h3 className="font-bold text-primary text-4xl mb-4">2</h3>
@@ -112,6 +112,9 @@ export default function FamilyVisaPage() {
       {/* AI Chat Dialog */}
       <Dialog open={isChatOpen} onOpenChange={setIsChatOpen}>
         <DialogContent className="p-0 border-0 max-w-lg h-[80vh] flex flex-col">
+            <DialogHeader className="p-4 border-b">
+                 <DialogTitle className="sr-only">Visa Application Chat</DialogTitle>
+            </DialogHeader>
             <VisaChatBot />
         </DialogContent>
       </Dialog>
