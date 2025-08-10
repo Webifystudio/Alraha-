@@ -1,3 +1,4 @@
 
 // Flows will be imported for their side effects in this file.
 import './flows/generate-service-page-flow';
+import './flows/visa-application-flow';
