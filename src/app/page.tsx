@@ -21,6 +21,34 @@ interface Service {
     imageUrl?: string;
 }
 
+const staticServices: Service[] = [
+    {
+        id: '1',
+        title: 'Family Visa Services',
+        description: 'Expert assistance for all your family visa needs, ensuring a smooth process.',
+        imageUrl: 'https://i.ibb.co/5XqHNmGs/al-family.jpg'
+    },
+    {
+        id: '2',
+        title: 'Newborn Visa',
+        description: 'Quick and efficient processing for your newborn\'s visa application.',
+        imageUrl: 'https://i.ibb.co/5XqHNmGs/al-family.jpg'
+    },
+    {
+        id: '3',
+        title: 'PRO Services',
+        description: 'Comprehensive PRO services to handle all your corporate needs.',
+        imageUrl: 'https://i.ibb.co/5XqHNmGs/al-family.jpg'
+    },
+    {
+        id: '4',
+        title: 'Document Attestation',
+        description: 'Reliable and fast attestation services for all your important documents.',
+        imageUrl: 'https://i.ibb.co/5XqHNmGs/al-family.jpg'
+    }
+];
+
+
 const Footer = () => (
     <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
         <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
@@ -72,34 +100,6 @@ const Footer = () => (
 );
 
 export default function Home() {
-  const [services, setServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchServices = async () => {
-        try {
-            const servicesCollection = collection(db, 'services');
-            const serviceSnapshot = await getDocs(servicesCollection);
-            const serviceList = serviceSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Service));
-            
-            const servicePagesCollection = collection(db, 'servicePages');
-            const servicePagesSnapshot = await getDocs(servicePagesCollection);
-            const servicePageSlugs = servicePagesSnapshot.docs.map(doc => doc.data().slug);
-            
-            // This is a simplified mapping. A more robust solution might match by service ID.
-            const servicesWithLinks = serviceList.filter(service => 
-                servicePageSlugs.includes(service.title.toLowerCase().replace(/\s+/g, '-'))
-            );
-
-            setServices(serviceList);
-        } catch (error) {
-            console.error("Error fetching services: ", error);
-        } finally {
-            setLoading(false);
-        }
-    };
-    fetchServices();
-  }, []);
 
   return (
     <div className="flex flex-col min-h-dvh bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-200">
@@ -248,10 +248,8 @@ export default function Home() {
                 <h2 className="text-3xl md:text-4xl font-bold">Our <span className="text-primary">Services</span></h2>
                 <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">We offer comprehensive digital solutions to help your business grow.</p>
             </div>
-             {loading ? (
-                <p className="text-center">Loading services...</p>
-            ) : services.length > 0 ? (
-                <AnimatedServiceCarousel services={services} />
+             {staticServices.length > 0 ? (
+                <AnimatedServiceCarousel services={staticServices} />
             ) : (
                  <div className="text-center col-span-full">
                     <p className="text-gray-600 dark:text-gray-400">No services available at the moment. Please check back later.</p>
