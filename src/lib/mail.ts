@@ -3,9 +3,9 @@
 import nodemailer from 'nodemailer';
 
 // NOTE: Using environment variables for credentials is highly recommended for security.
-const USER_EMAIL = 'matrixnetwork@gmail.com';
-const APP_PASSWORD = 'zshx xptx qqha msau';
-const RECIPIENT_EMAIL = 'hashirhala9@gmail.com';
+const USER_EMAIL = 'tech.matrixnetwork@gmail.com';
+const APP_PASSWORD = 'cbno fqpb bbgc lvxb';
+const RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
 
 const transporter = nodemailer.createTransport({
   host: 'smtp.gmail.com',
