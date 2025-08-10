@@ -4,17 +4,33 @@
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, MountainIcon, Paperclip, Star, Send } from "lucide-react";
+import { Menu, MountainIcon, Paperclip, Star, Send, Briefcase } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { ContactForm } from "@/components/contact-form";
+import { useState, useEffect } from 'react';
+import { db } from '@/lib/firebase';
+import { collection, getDocs } from 'firebase/firestore';
 
-const ServiceCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href?: string }) => (
+interface Service {
+    id: string;
+    title: string;
+    description: string;
+    imageUrl?: string;
+}
+
+const ServiceCard = ({ icon, title, description, href, imageUrl }: { icon: React.ReactNode, title: string, description: string, href?: string, imageUrl?: string }) => (
     <div className="service-card bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-2">
-        <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 text-2xl">
-            {icon}
-        </div>
+        {imageUrl ? (
+            <div className="relative w-16 h-16 mb-6 rounded-lg overflow-hidden">
+                <Image src={imageUrl} alt={title} layout="fill" objectFit="cover" />
+            </div>
+        ) : (
+            <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 text-2xl">
+                {icon}
+            </div>
+        )}
         <h3 className="text-xl font-bold mb-3">{title}</h3>
         <p className="text-gray-600 dark:text-gray-400 mb-4">{description}</p>
         {href && (
@@ -76,6 +92,25 @@ const Footer = () => (
 );
 
 export default function Home() {
+  const [services, setServices] = useState<Service[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchServices = async () => {
+        try {
+            const servicesCollection = collection(db, 'services');
+            const serviceSnapshot = await getDocs(servicesCollection);
+            const serviceList = serviceSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Service));
+            setServices(serviceList);
+        } catch (error) {
+            console.error("Error fetching services: ", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+    fetchServices();
+  }, []);
+
   return (
     <div className="flex flex-col min-h-dvh bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-200">
       <header className="fixed w-full z-10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-md">
@@ -224,12 +259,23 @@ export default function Home() {
                 <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">We offer comprehensive digital solutions to help your business grow.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <ServiceCard 
-                    icon={<Paperclip />}
-                    title="Visa"
-                    description="We handle various visa services including family visas and baby visas."
-                    href="/visa"
-                />
+                {loading ? (
+                    <p>Loading services...</p>
+                ) : services.length > 0 ? (
+                    services.map((service) => (
+                        <ServiceCard
+                            key={service.id}
+                            icon={<Briefcase />}
+                            title={service.title}
+                            description={service.description}
+                            imageUrl={service.imageUrl}
+                        />
+                    ))
+                ) : (
+                     <div className="text-center col-span-full">
+                        <p className="text-gray-600 dark:text-gray-400">No services available at the moment. Please check back later.</p>
+                    </div>
+                )}
             </div>
           </div>
         </section>

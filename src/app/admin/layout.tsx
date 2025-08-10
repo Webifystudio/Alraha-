@@ -9,7 +9,7 @@ import { signOut } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarFooter } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { Home, Users, LogOut, Settings } from "lucide-react";
+import { Home, Users, LogOut, Settings, Briefcase } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -45,11 +45,6 @@ export default function AdminLayout({
             setIsAuthorized(true);
           } else {
             router.push("/admin/login");
-            toast({
-              variant: "destructive",
-              title: "Access Denied",
-              description: "You are not authorized to access this page.",
-            });
           }
         } catch (error) {
             console.error("Error checking admin status:", error);
@@ -97,6 +92,14 @@ export default function AdminLayout({
                         <Link href="/admin/users">
                             <Users />
                             Access Control
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                        <Link href="/admin/services">
+                            <Briefcase />
+                            Services
                         </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
