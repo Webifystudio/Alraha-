@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { PlusCircle, Trash2, Briefcase } from 'lucide-react';
 import Image from 'next/image';
 
-const IMGBB_API_KEY = process.env.NEXT_PUBLIC_IMGBB_API_KEY || 'YOUR_IMGBB_API_KEY'; // IMPORTANT: Replace with your ImgBB API key or set it as an environment variable
+const IMGBB_API_KEY = 'cebcb7546aca25ed5c92ab3ff6491b1c';
 
 interface Service {
     id: string;

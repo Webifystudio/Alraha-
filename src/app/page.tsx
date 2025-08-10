@@ -20,26 +20,32 @@ interface Service {
     imageUrl?: string;
 }
 
-const ServiceCard = ({ icon, title, description, href, imageUrl }: { icon: React.ReactNode, title: string, description: string, href?: string, imageUrl?: string }) => (
-    <div className="service-card bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-2">
-        {imageUrl ? (
-            <div className="relative w-16 h-16 mb-6 rounded-lg overflow-hidden">
-                <Image src={imageUrl} alt={title} layout="fill" objectFit="cover" />
-            </div>
-        ) : (
-            <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 text-2xl">
-                {icon}
-            </div>
-        )}
-        <h3 className="text-xl font-bold mb-3">{title}</h3>
-        <p className="text-gray-600 dark:text-gray-400 mb-4">{description}</p>
-        {href && (
-            <Link href={href} className="text-blue-600 dark:text-blue-400 font-medium inline-flex items-center">
+const ServiceCard = ({ id, icon, title, description, imageUrl }: { id: string, icon: React.ReactNode, title: string, description: string, imageUrl?: string }) => {
+    const slug = title.toLowerCase().replace(/\s+/g, '-');
+    const href = `/services/${slug}`;
+
+    return (
+     <Link href={href} className="block group">
+        <div className="service-card bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-2 h-full">
+            {imageUrl ? (
+                <div className="relative w-16 h-16 mb-6 rounded-lg overflow-hidden">
+                    <Image src={imageUrl} alt={title} layout="fill" objectFit="cover" />
+                </div>
+            ) : (
+                <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 text-2xl">
+                    {icon}
+                </div>
+            )}
+            <h3 className="text-xl font-bold mb-3">{title}</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-4">{description}</p>
+             <span className="text-blue-600 dark:text-blue-400 font-medium inline-flex items-center">
                 Learn more
-            </Link>
-        )}
-    </div>
-);
+            </span>
+        </div>
+      </Link>
+    );
+};
+
 
 const Footer = () => (
     <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
@@ -101,6 +107,16 @@ export default function Home() {
             const servicesCollection = collection(db, 'services');
             const serviceSnapshot = await getDocs(servicesCollection);
             const serviceList = serviceSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Service));
+            
+            const servicePagesCollection = collection(db, 'servicePages');
+            const servicePagesSnapshot = await getDocs(servicePagesCollection);
+            const servicePageSlugs = servicePagesSnapshot.docs.map(doc => doc.data().slug);
+            
+            // This is a simplified mapping. A more robust solution might match by service ID.
+            const servicesWithLinks = serviceList.filter(service => 
+                servicePageSlugs.includes(service.title.toLowerCase().replace(/\s+/g, '-'))
+            );
+
             setServices(serviceList);
         } catch (error) {
             console.error("Error fetching services: ", error);
@@ -265,6 +281,7 @@ export default function Home() {
                     services.map((service) => (
                         <ServiceCard
                             key={service.id}
+                            id={service.id}
                             icon={<Briefcase />}
                             title={service.title}
                             description={service.description}
