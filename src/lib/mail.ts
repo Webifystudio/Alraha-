@@ -1,3 +1,4 @@
+
 'use server';
 
 import nodemailer from 'nodemailer';
@@ -43,12 +44,94 @@ export async function sendContactEmail(formData: FormData) {
 }
 
 export async function sendVisaApplicationEmail({ name, email }: { name: string; email: string; }) {
+  const emailHtml = `
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body {
+                font-family: 'Poppins', Arial, sans-serif;
+                background-color: #F0F0F0;
+                color: #333;
+                margin: 0;
+                padding: 0;
+            }
+            .container {
+                max-width: 600px;
+                margin: 20px auto;
+                background-color: #ffffff;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+            .header {
+                background-color: #9400D3;
+                color: #ffffff;
+                padding: 20px;
+                text-align: center;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 24px;
+            }
+            .content {
+                padding: 30px;
+                line-height: 1.6;
+            }
+            .content h2 {
+                color: #9400D3;
+                font-size: 20px;
+            }
+            .info-box {
+                background-color: #F8F8F8;
+                border-left: 4px solid #9400D3;
+                padding: 15px;
+                margin-top: 20px;
+            }
+            .info-box p {
+                margin: 5px 0;
+            }
+            .footer {
+                text-align: center;
+                padding: 20px;
+                font-size: 12px;
+                color: #777;
+            }
+            .footer a {
+                color: #9400D3;
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Al Raha Document Clearing</h1>
+            </div>
+            <div class="content">
+                <h2>New Family Visa Application</h2>
+                <p>A new application has been submitted via the Al Raha AI Assistant. Please find the applicant's details below and follow up accordingly.</p>
+                <div class="info-box">
+                    <p><strong>Applicant Name:</strong> ${name}</p>
+                    <p><strong>Applicant Email:</strong> <a href="mailto:${email}" style="color: #9400D3; text-decoration: none;">${email}</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <p>This is an automated notification from <a href="#">alraha.com</a></p>
+            <p>&copy; ${new Date().getFullYear()} Al Raha. Powered by Matrix.</p>
+        </div>
+    </body>
+    </html>
+  `;
+
   const mailOptions = {
     from: `"Al Raha AI Visa Bot" <${USER_EMAIL}>`,
     to: VISA_RECIPIENT_EMAIL,
     subject: `New Family Visa Application from ${name}`,
+    html: emailHtml,
     text: `A new visa application has been submitted.\n\nName: ${name}\nEmail: ${email}`,
-    html: `<h2>New Family Visa Application</h2><p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>`,
   };
 
   try {
