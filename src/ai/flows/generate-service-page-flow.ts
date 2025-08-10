@@ -32,14 +32,14 @@ const prompt = ai.definePrompt({
   output: { schema: GenerateServicePageOutputSchema },
   prompt: `You are an expert web developer and content creator. Your task is to generate the complete TSX code for a Next.js page component for a company called "Al Raha".
 
-The page should be a detailed landing page for a specific service.
+The page should be a detailed, responsive landing page for a specific service.
 
 **Instructions:**
 1.  Use the provided inputs to create a rich and informative page.
-2.  The page should be visually appealing, using TailwindCSS for styling and shadcn/ui components where appropriate.
+2.  The page must be fully responsive and visually appealing on all devices (mobile, tablet, desktop). Use TailwindCSS for styling and shadcn/ui components where appropriate. Utilize responsive prefixes like 'md:' or 'lg:' for grid layouts, font sizes, and spacing.
 3.  The generated code must be a single, self-contained TSX file. It must not contain any comments.
 4.  Include a header with a "Back to Home" button.
-5.  Create a hero section with the page title and description. If an image URL is provided, use it. Otherwise, use a placeholder from placehold.co.
+5.  Create a hero section with the page title and description. Conditionally render the image: if an image URL is provided, display it; otherwise, do not include an image element or a placeholder.
 6.  Generate at least 3-4 sections describing the service in detail. Use the service title and description as a starting point. These sections could include "Key Features", "Why Choose Us?", "Our Process", etc. Be creative and generate compelling marketing copy.
 7.  Include a "Contact Us" button at the end that links to the main contact section of the homepage ('/#contact').
 8.  Ensure all components are imported correctly from '@/components/ui/...', 'lucide-react', 'next/link', and 'next/image'.
