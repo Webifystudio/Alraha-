@@ -12,6 +12,7 @@ import { ContactForm } from "@/components/contact-form";
 import { useState, useEffect } from 'react';
 import { db } from '@/lib/firebase';
 import { collection, getDocs } from 'firebase/firestore';
+import { AnimatedServiceCarousel } from "@/components/ui/animated-service-carousel";
 
 interface Service {
     id: string;
@@ -19,33 +20,6 @@ interface Service {
     description: string;
     imageUrl?: string;
 }
-
-const ServiceCard = ({ id, icon, title, description, imageUrl }: { id: string, icon: React.ReactNode, title: string, description: string, imageUrl?: string }) => {
-    const slug = title.toLowerCase().replace(/\s+/g, '-');
-    const href = `/services/${slug}`;
-
-    return (
-     <Link href={href} className="block group">
-        <div className="service-card bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-2 h-full">
-            {imageUrl ? (
-                <div className="relative w-16 h-16 mb-6 rounded-lg overflow-hidden">
-                    <Image src={imageUrl} alt={title} layout="fill" objectFit="cover" />
-                </div>
-            ) : (
-                <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400 text-2xl">
-                    {icon}
-                </div>
-            )}
-            <h3 className="text-xl font-bold mb-3">{title}</h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">{description}</p>
-             <span className="text-blue-600 dark:text-blue-400 font-medium inline-flex items-center">
-                Learn more
-            </span>
-        </div>
-      </Link>
-    );
-};
-
 
 const Footer = () => (
     <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
@@ -274,26 +248,15 @@ export default function Home() {
                 <h2 className="text-3xl md:text-4xl font-bold">Our <span className="text-primary">Services</span></h2>
                 <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">We offer comprehensive digital solutions to help your business grow.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {loading ? (
-                    <p>Loading services...</p>
-                ) : services.length > 0 ? (
-                    services.map((service) => (
-                        <ServiceCard
-                            key={service.id}
-                            id={service.id}
-                            icon={<Briefcase />}
-                            title={service.title}
-                            description={service.description}
-                            imageUrl={service.imageUrl}
-                        />
-                    ))
-                ) : (
-                     <div className="text-center col-span-full">
-                        <p className="text-gray-600 dark:text-gray-400">No services available at the moment. Please check back later.</p>
-                    </div>
-                )}
-            </div>
+             {loading ? (
+                <p className="text-center">Loading services...</p>
+            ) : services.length > 0 ? (
+                <AnimatedServiceCarousel services={services} />
+            ) : (
+                 <div className="text-center col-span-full">
+                    <p className="text-gray-600 dark:text-gray-400">No services available at the moment. Please check back later.</p>
+                </div>
+            )}
           </div>
         </section>
         <section id="testimonials" className="py-20 bg-gray-50 dark:bg-gray-950/90">
