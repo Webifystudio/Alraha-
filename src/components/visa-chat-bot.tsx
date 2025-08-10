@@ -8,9 +8,9 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { continueVisaApplication, VisaApplicationState } from '@/actions/visa-actions';
 import { Send, Bot, User, CornerDownLeft, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Part } from 'genkit';
+import { MessageData, Part } from 'genkit';
 
-type ChatMessage = VisaApplicationState['messages'][number];
+type ChatMessage = MessageData;
 
 const initialMessages: ChatMessage[] = [
     {
@@ -54,14 +54,17 @@ export const VisaChatBot = () => {
 
     setIsLoading(true);
     
-    // Create a history with the new user message
-    const newHistory: ChatMessage[] = [...state.messages, { role: 'user', content: [{ text: input }] }];
-    setState(prevState => ({ ...prevState, messages: newHistory }));
-
     const currentInput = input;
+    
+    // Add the user's message to the state immediately for a responsive UI
+    setState(prevState => ({
+        ...prevState,
+        messages: [...prevState.messages, { role: 'user', content: [{ text: currentInput }] }]
+    }));
+
     setInput('');
 
-    const newState = await continueVisaApplication({ ...state, messages: state.messages }, currentInput);
+    const newState = await continueVisaApplication(state, currentInput);
     setState(newState);
     setIsLoading(false);
   };

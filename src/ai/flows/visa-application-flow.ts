@@ -10,18 +10,11 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { sendVisaApplicationEmail } from '@/lib/mail';
-import { Message, Part } from 'genkit';
+import { Message } from 'genkit';
 
 // Define the initial state and schemas
 const VisaApplicationStateSchema = z.object({
-  messages: z.array(z.object({
-    role: z.enum(['user', 'model', 'tool']),
-    content: z.array(z.object({
-        text: z.string().optional(),
-        toolRequest: z.any().optional(),
-        toolResponse: z.any().optional(),
-    })),
-  })),
+  messages: z.array(z.any()), // Using z.any() for simplicity with Genkit's Message class
   userName: z.string().optional(),
   userEmail: z.string().optional(),
   status: z.enum(['initial', 'collecting_name', 'collecting_email', 'completed', 'failed']).default('initial'),
@@ -62,74 +55,46 @@ const visaChatPrompt = ai.definePrompt({
 `,
 });
 
-function toGenkitMessage(message: VisaApplicationState['messages'][number]): Message {
-    return new Message(message.role, message.content.map(part => {
-        if (part.text) return { text: part.text };
-        if (part.toolRequest) return { toolRequest: part.toolRequest };
-        if (part.toolResponse) return { toolResponse: part.toolResponse };
-        return { text: '' };
-    }));
-}
-
-function fromGenkitMessage(message: Message): VisaApplicationState['messages'][number] {
-    return {
-        role: message.role,
-        content: message.content.map(part => ({
-            text: part.text,
-            toolRequest: part.toolRequest,
-            toolResponse: part.toolResponse,
-        }))
-    };
-}
-
-
 // The main flow function
 export async function visaApplicationFlow(
   state: VisaApplicationState,
   text: string
 ): Promise<VisaApplicationState> {
-  const userMessage = { role: 'user' as const, content: [{ text }] };
-  const history = [...state.messages, userMessage];
+  const history = state.messages.map(m => new Message(m.role, m.content));
+  history.push({ role: 'user', content: [{ text }] });
 
-  const genkitHistory = history.map(toGenkitMessage);
-  const { output } = await visaChatPrompt(genkitHistory);
+  const { output } = await visaChatPrompt(history);
   
   if (!output) {
-      return state;
+      return { ...state, messages: history.map(m => m.toJSON()) };
   }
 
-  const newHistory = [...history, fromGenkitMessage(output)];
+  history.push(output);
 
-  if (output.content.some(part => part.toolRequest)) {
-      const toolRequest = output.content.find(part => part.toolRequest)!.toolRequest!;
+  const toolRequest = output.content.find(part => part.toolRequest)?.toolRequest;
+
+  if (toolRequest) {
       if (toolRequest.name === 'sendApplicationEmail') {
           const result = await sendApplicationEmailTool(toolRequest.input);
-          const toolResponseMessage = {
-              role: 'tool' as const,
+          history.push({
+              role: 'tool',
               content: [{
                   toolResponse: {
                       name: 'sendApplicationEmail',
                       output: result
                   }
               }]
-          };
+          });
 
-          const finalHistory = [...newHistory, toolResponseMessage];
-          const finalGenkitHistory = finalHistory.map(toGenkitMessage);
-          
-          const finalResponse = await visaChatPrompt(finalGenkitHistory);
-
+          const finalResponse = await visaChatPrompt(history);
           if (finalResponse.output) {
-              return {
-                  ...state,
-                  messages: [...finalHistory, fromGenkitMessage(finalResponse.output)]
-              };
+            history.push(finalResponse.output);
           }
       }
   }
 
   return {
     ...state,
-    messages: newHistory
+    messages: history.map(m => m.toJSON())
   };
 }
