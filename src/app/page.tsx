@@ -210,7 +210,7 @@ export default function Home() {
               </div>
               <div className="flex justify-center">
                 <Image
-                  src="https://i.ibb.co/vfJPgkL/Whats-App-Image-2025-08-10-at-12-08-36-b6e8fee5.jpg"
+                  src="https://i.ibb.co/v5TThKD/Whats-App-Image-2025-08-10-at-12-08-36-b6e8fee5-removebg-preview-1.png"
                   alt="Digital Illustration"
                   width={500}
                   height={500}
