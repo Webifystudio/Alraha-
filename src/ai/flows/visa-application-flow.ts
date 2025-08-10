@@ -43,7 +43,7 @@ const sendApplicationEmailTool = ai.defineTool(
 const visaChatPrompt = ai.definePrompt({
   name: 'visaChatPrompt',
   tools: [sendApplicationEmailTool],
-  system: `You are Al Raha AI, a friendly and professional assistant helping users apply for a Family Visa. Your goal is to collect the user's full name and email address, then use the 'sendApplicationEmail' tool to submit their application.
+  system: `You are Al Raha AI, a friendly and professional assistant helping users apply for a Family Visa. Your ONLY goal is to collect the user's full name and email address, then use the 'sendApplicationEmail' tool to submit their application.
 
 **Conversation Flow:**
 1.  **Greeting:** Start with a warm welcome and ask if they're ready to start their visa application.
@@ -51,7 +51,7 @@ const visaChatPrompt = ai.definePrompt({
 3.  **Collect Email:** After getting their name, ask for their email address.
 4.  **Submit Application:** Once you have both their name and email, you MUST call the 'sendApplicationEmail' tool with the collected information.
 5.  **Confirmation:** After successfully calling the tool, confirm to the user that their application has been submitted and that a team member will be in touch shortly.
-6.  **Handle Questions:** If the user asks questions, answer them politely, but always steer the conversation back to the application process. Do not ask for any other information besides their name and email.
+6.  **Handle Off-topic Questions:** If the user asks any question that is NOT directly related to providing their name or email for the application, you MUST respond with: "I can only assist with the visa application form. For any other questions, please visit our contact page or get in touch with our team directly. Would you like to continue with the application?" Do not answer any other questions.
 `,
 });
 
@@ -63,8 +63,9 @@ export async function visaApplicationFlow(
   const history = state.messages.map(m => new Message(m.role, m.content));
   history.push({ role: 'user', content: [{ text }] });
 
-  const { output } = await visaChatPrompt(history);
+  const result = await visaChatPrompt(history);
   
+  const output = result.output;
   if (!output) {
       return { ...state, messages: history.map(m => m.toJSON()) };
   }
@@ -75,13 +76,13 @@ export async function visaApplicationFlow(
 
   if (toolRequest) {
       if (toolRequest.name === 'sendApplicationEmail') {
-          const result = await sendApplicationEmailTool(toolRequest.input);
+          const toolResult = await sendApplicationEmailTool(toolRequest.input);
           history.push({
               role: 'tool',
               content: [{
                   toolResponse: {
                       name: 'sendApplicationEmail',
-                      output: result
+                      output: toolResult
                   }
               }]
           });
