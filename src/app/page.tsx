@@ -98,6 +98,12 @@ export default function Home() {
               <Button variant="ghost" asChild>
                 <Link href="#contact">Contact</Link>
               </Button>
+              <Button variant="ghost" asChild>
+                <Link href="/login">Login</Link>
+              </Button>
+              <Button variant="ghost" asChild>
+                <Link href="/register">Register</Link>
+              </Button>
             </nav>
             <div className="flex items-center gap-2">
                 <ThemeToggle />
@@ -137,6 +143,18 @@ export default function Home() {
                             className="text-muted-foreground hover:text-primary"
                         >
                             Contact
+                        </Link>
+                        <Link
+                            href="/login"
+                            className="text-muted-foreground hover:text-primary"
+                        >
+                            Login
+                        </Link>
+                        <Link
+                            href="/register"
+                            className="text-muted-foreground hover:text-primary"
+                        >
+                            Register
                         </Link>
                         </nav>
                     </SheetContent>
