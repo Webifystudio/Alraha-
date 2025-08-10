@@ -4,9 +4,10 @@
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, MountainIcon, Paperclip, Star } from "lucide-react";
+import { Menu, MountainIcon, Paperclip, Star, Send } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { Input } from "@/components/ui/input";
 
 const ServiceCard = ({ icon, title, description, href }: { icon: React.ReactNode, title: string, description: string, href?: string }) => (
     <div className="service-card bg-white dark:bg-gray-900 p-8 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 ease-in-out hover:-translate-y-2">
@@ -21,6 +22,56 @@ const ServiceCard = ({ icon, title, description, href }: { icon: React.ReactNode
             </Link>
         )}
     </div>
+);
+
+const Footer = () => (
+    <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="space-y-4 md:col-span-1 lg:col-span-1">
+                    <h3 className="text-xl font-bold">AL RAHA Documents Clearing</h3>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm">
+                        Transforming ideas into digital reality through innovative solutions and cutting-edge technology.
+                    </p>
+                </div>
+                <div className="space-y-4">
+                    <h4 className="font-semibold text-lg">Services</h4>
+                    <ul className="space-y-2 text-sm">
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Documents Clearing</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Professional Pro Services</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Web Development</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Certificate Attestation</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Pro Services</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Our Services</Link></li>
+                    </ul>
+                </div>
+                <div className="space-y-4">
+                    <h4 className="font-semibold text-lg">Company</h4>
+                    <ul className="space-y-2 text-sm">
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">About Us</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Our Team</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Careers</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Blog</Link></li>
+                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Contact</Link></li>
+                    </ul>
+                </div>
+                <div className="space-y-4">
+                    <h4 className="font-semibold text-lg">Newsletter</h4>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm">Subscribe to our newsletter for the latest updates and insights.</p>
+                    <div className="flex gap-2">
+                        <Input type="email" placeholder="Enter your email" className="flex-1" />
+                        <Button type="submit" size="icon">
+                            <Send className="h-4 w-4" />
+                            <span className="sr-only">Subscribe</span>
+                        </Button>
+                    </div>
+                </div>
+            </div>
+            <div className="mt-8 border-t border-gray-200 dark:border-gray-800 pt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                <p>&copy; {new Date().getFullYear()} Al Raha. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 );
 
 export default function Home() {
@@ -178,6 +229,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }
