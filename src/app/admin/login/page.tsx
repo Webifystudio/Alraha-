@@ -1,14 +1,17 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { auth, db } from "@/lib/firebase";
+import { doc, getDoc } from "firebase/firestore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 
 const ADMIN_EMAIL = "techzoro.in@gmail.com";
 
@@ -17,20 +20,40 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const router = useRouter();
   const { toast } = useToast();
+  const { user, loading } = useAuth();
+
+  useEffect(() => {
+    if(!loading && user) {
+        router.push("/admin");
+    }
+  }, [user, loading, router]);
+
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.toLowerCase() !== ADMIN_EMAIL) {
-      toast({
-        variant: "destructive",
-        title: "Access Denied",
-        description: "You are not authorized to access this page.",
-      });
-      return;
-    }
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      router.push("/admin");
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const loggedInUser = userCredential.user;
+
+      if (loggedInUser.email === ADMIN_EMAIL) {
+        router.push("/admin");
+        return;
+      }
+      
+      const adminDocRef = doc(db, "admins", loggedInUser.uid);
+      const docSnap = await getDoc(adminDocRef);
+
+      if (docSnap.exists()) {
+        router.push("/admin");
+      } else {
+         await auth.signOut();
+         toast({
+            variant: "destructive",
+            title: "Access Denied",
+            description: "You are not authorized to access this page.",
+         });
+      }
+
     } catch (error: any) {
       toast({
         variant: "destructive",
@@ -39,6 +62,14 @@ export default function AdminLoginPage() {
       });
     }
   };
+
+  if (loading || user) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <p>Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-50 dark:bg-gray-950">
