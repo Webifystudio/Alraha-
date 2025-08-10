@@ -9,7 +9,7 @@ import { signOut } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarFooter } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { Home, Users, LogOut, Settings, Briefcase, FileText } from "lucide-react";
+import { Home, Users, LogOut, Settings, Briefcase, FileText, MountainIcon } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -63,72 +63,98 @@ export default function AdminLayout({
 
   if (loading || !isAuthorized) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <p>Loading...</p>
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <div className="flex flex-col items-center">
+          <div className="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
+          <p className="text-muted-foreground">Loading Admin Panel...</p>
+        </div>
+        <style jsx>{`
+          .loader {
+            border-top-color: hsl(var(--primary));
+            animation: spinner 1.5s linear infinite;
+          }
+          @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+          }
+        `}</style>
       </div>
     );
   }
 
   return (
-    <SidebarProvider>
-        <Sidebar>
-            <SidebarHeader>
-                <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-semibold">Admin Panel</h2>
-                    <ThemeToggle />
-                </div>
-            </SidebarHeader>
-             <SidebarMenu>
-                <SidebarMenuItem>
-                    <SidebarMenuButton asChild>
-                        <Link href="/admin">
-                            <Home />
-                            Dashboard
-                        </Link>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-                 <SidebarMenuItem>
-                    <SidebarMenuButton asChild>
-                        <Link href="/admin/users">
-                            <Users />
-                            Access Control
-                        </Link>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton asChild>
-                        <Link href="/admin/services">
-                            <Briefcase />
-                            Services
-                        </Link>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton asChild>
-                        <Link href="/admin/service-pages">
-                            <FileText />
-                            Service Pages
-                        </Link>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </SidebarMenu>
-            <SidebarFooter>
-                 <SidebarMenu>
-                    <SidebarMenuItem>
-                         <SidebarMenuButton onClick={handleLogout}>
-                            <LogOut />
-                            Logout
-                        </SidebarMenuButton>
-                    </SidebarMenuItem>
+    <div className="flex min-h-screen w-full bg-muted/40">
+        <SidebarProvider>
+            <Sidebar variant="inset" collapsible="icon">
+                <SidebarHeader>
+                    <div className="flex items-center justify-between p-2">
+                         <Button variant="ghost" size="icon" className="w-9 h-9" asChild>
+                            <Link href="/">
+                               <MountainIcon className="w-5 h-5 text-primary"/>
+                            </Link>
+                         </Button>
+                        <div className="group-data-[collapsible=icon]:hidden">
+                            <ThemeToggle />
+                        </div>
+                    </div>
+                </SidebarHeader>
+                <SidebarMenu className="flex flex-col justify-between flex-1">
+                    <div className="space-y-1">
+                        <SidebarMenuItem>
+                            <SidebarMenuButton asChild tooltip="Dashboard">
+                                <Link href="/admin">
+                                    <Home />
+                                    <span className="group-data-[collapsible=icon]:hidden">Dashboard</span>
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton asChild tooltip="Access Control">
+                                <Link href="/admin/users">
+                                    <Users />
+                                    <span className="group-data-[collapsible=icon]:hidden">Access Control</span>
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton asChild tooltip="Services">
+                                <Link href="/admin/services">
+                                    <Briefcase />
+                                    <span className="group-data-[collapsible=icon]:hidden">Services</span>
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton asChild tooltip="Service Pages">
+                                <Link href="/admin/service-pages">
+                                    <FileText />
+                                    <span className="group-data-[collapsible=icon]:hidden">Service Pages</span>
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </div>
+                    <div className="space-y-1">
+                        <SidebarMenuItem>
+                            <SidebarMenuButton onClick={handleLogout} tooltip="Logout">
+                                <LogOut />
+                                <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </div>
                 </SidebarMenu>
-            </SidebarFooter>
-        </Sidebar>
-        <main className="flex-1 p-4 md:p-8">
-            <div className="md:hidden mb-4">
-                <SidebarTrigger />
+            </Sidebar>
+             <div className="flex flex-col flex-1">
+                <header className="flex h-14 items-center gap-4 border-b bg-background px-4 md:px-6 sticky top-0 z-30">
+                    <div className="md:hidden">
+                        <SidebarTrigger />
+                    </div>
+                    <h1 className="text-lg font-semibold md:text-xl">Admin Panel</h1>
+                </header>
+                <main className="flex-1 p-4 md:p-6">
+                    {children}
+                </main>
             </div>
-            {children}
-        </main>
-    </SidebarProvider>
+        </SidebarProvider>
+    </div>
   );
 }
