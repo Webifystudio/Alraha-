@@ -117,14 +117,6 @@ export default function AdminLayout({
                             </SidebarMenuButton>
                         </SidebarMenuItem>
                         <SidebarMenuItem>
-                            <SidebarMenuButton asChild tooltip="Services">
-                                <Link href="/admin/services">
-                                    <Briefcase />
-                                    <span className="group-data-[collapsible=icon]:hidden">Services</span>
-                                </Link>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                        <SidebarMenuItem>
                             <SidebarMenuButton asChild tooltip="Service Pages">
                                 <Link href="/admin/service-pages">
                                     <FileText />
