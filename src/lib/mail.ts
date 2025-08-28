@@ -7,7 +7,7 @@ import nodemailer from 'nodemailer';
 const USER_EMAIL = 'tech.matrixnetwork@gmail.com';
 const APP_PASSWORD = 'zvll vddd gvxb lllz';
 const RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
-const VISA_RECIPIENT_EMAIL = 'hashirhala9@gmail.com';
+const VISA_RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
 
 
 const transporter = nodemailer.createTransport({
@@ -43,7 +43,24 @@ export async function sendContactEmail(formData: FormData) {
   }
 }
 
-export async function sendVisaApplicationEmail({ name, email }: { name: string; email: string; }) {
+export async function sendVisaApplicationEmail({ name, email, relation }: { name: string; email: string; relation: string; }) {
+  const documentsForWife = [
+      "Sponsor's Passport & Visa copy",
+      "Sponsor's Emirates ID copy",
+      "Wife's Passport copy",
+      "Wife's Photo (white background)",
+      "Attested Marriage Certificate",
+  ];
+  const documentsForChild = [
+      "Sponsor's Passport & Visa copy",
+      "Sponsor's Emirates ID copy",
+      "Child's Passport copy",
+      "Child's Photo (white background)",
+      "Attested Birth Certificate",
+      "Sponsor's Labour Contract / Salary Certificate"
+  ];
+  const requiredDocs = relation === 'Wife' ? documentsForWife : documentsForChild;
+
   const emailHtml = `
     <html lang="en">
     <head>
@@ -92,6 +109,19 @@ export async function sendVisaApplicationEmail({ name, email }: { name: string; 
             .info-box p {
                 margin: 5px 0;
             }
+            .document-list {
+                margin-top: 20px;
+            }
+            .document-list ul {
+                list-style: none;
+                padding: 0;
+            }
+             .document-list li {
+                background-color: #F8F8F8;
+                padding: 10px;
+                border-radius: 4px;
+                margin-bottom: 5px;
+            }
             .footer {
                 text-align: center;
                 padding: 20px;
@@ -110,11 +140,18 @@ export async function sendVisaApplicationEmail({ name, email }: { name: string; 
                 <h1>Al Raha Document Clearing</h1>
             </div>
             <div class="content">
-                <h2>New Family Visa Application</h2>
+                <h2>New Family Visa Application (${relation})</h2>
                 <p>A new application has been submitted via the Al Raha AI Assistant. Please find the applicant's details below and follow up accordingly.</p>
                 <div class="info-box">
                     <p><strong>Applicant Name:</strong> ${name}</p>
                     <p><strong>Applicant Email:</strong> <a href="mailto:${email}" style="color: #9400D3; text-decoration: none;">${email}</a></p>
+                    <p><strong>Application For:</strong> ${relation}</p>
+                </div>
+                 <div class="document-list">
+                    <h3>Documents to Request:</h3>
+                    <ul>
+                       ${requiredDocs.map(doc => `<li>${doc}</li>`).join('')}
+                    </ul>
                 </div>
             </div>
         </div>
@@ -127,11 +164,11 @@ export async function sendVisaApplicationEmail({ name, email }: { name: string; 
   `;
 
   const mailOptions = {
-    from: `"Al Raha AI Visa Bot" <${USER_EMAIL}>`,
+    from: `"Al Raha Visa Bot" <${USER_EMAIL}>`,
     to: VISA_RECIPIENT_EMAIL,
-    subject: `New Family Visa Application from ${name}`,
+    subject: `New Family Visa Application for ${relation} from ${name}`,
     html: emailHtml,
-    text: `A new visa application has been submitted.\n\nName: ${name}\nEmail: ${email}`,
+    text: `A new visa application has been submitted.\n\nName: ${name}\nEmail: ${email}\nRelation: ${relation}`,
   };
 
   try {

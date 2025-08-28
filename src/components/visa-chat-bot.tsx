@@ -7,17 +7,19 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { sendVisaApplicationEmail } from '@/lib/mail';
 import { useToast } from '@/hooks/use-toast';
-import { Send, Bot, User, Loader2 } from 'lucide-react';
+import { Send, Bot, User, Loader2, FileText, CheckCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
-type ChatRole = 'user' | 'bot';
+type ChatRole = 'user' | 'bot' | 'system';
 
 interface ChatMessage {
     role: ChatRole;
-    content: string;
+    content: string | React.ReactNode;
 }
 
-type ChatStep = 'initial' | 'getName' | 'getEmail' | 'sending' | 'completed' | 'failed';
+type ChatStep = 'initial' | 'getName' | 'getEmail' | 'getRelation' | 'showDocuments' | 'sending' | 'completed' | 'failed';
 
 const initialMessages: ChatMessage[] = [
     {
@@ -31,19 +33,20 @@ export const VisaChatBot = () => {
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [step, setStep] = useState<ChatStep>('initial');
-    const [userDetails, setUserDetails] = useState({ name: '', email: '' });
+    const [userDetails, setUserDetails] = useState({ name: '', email: '', relation: '' });
     const { toast } = useToast();
     const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-    const addMessage = (role: ChatRole, content: string) => {
+    const addMessage = (role: ChatRole, content: string | React.ReactNode) => {
         setMessages(prev => [...prev, { role, content }]);
     };
-
+    
     const scrollToBottom = () => {
         setTimeout(() => {
-            if (scrollAreaRef.current) {
-                scrollAreaRef.current.scrollTo({
-                    top: scrollAreaRef.current.scrollHeight,
+             const scrollable = scrollAreaRef.current?.querySelector('[data-radix-scroll-area-viewport]');
+            if (scrollable) {
+                scrollable.scrollTo({
+                    top: scrollable.scrollHeight,
                     behavior: 'smooth',
                 });
             }
@@ -52,40 +55,108 @@ export const VisaChatBot = () => {
 
     useEffect(scrollToBottom, [messages]);
     
-    useEffect(() => {
-        const handleNextStep = async () => {
-            if (step === 'getName') {
-                setIsLoading(true);
-                await new Promise(res => setTimeout(res, 500));
+    const handleNextStep = async () => {
+        setIsLoading(true);
+        await new Promise(res => setTimeout(res, 500));
+
+        switch (step) {
+            case 'getName':
                 addMessage('bot', 'Great! What is your full name?');
-                setIsLoading(false);
-            }
-            if (step === 'getEmail') {
-                setIsLoading(true);
-                await new Promise(res => setTimeout(res, 500));
+                break;
+            case 'getEmail':
                 addMessage('bot', `Thank you, ${userDetails.name}. What is your email address?`);
-                setIsLoading(false);
-            }
-            if (step === 'sending') {
-                setIsLoading(true);
-                await new Promise(res => setTimeout(res, 500));
-                addMessage('bot', 'Perfect. Please wait a moment while I submit your application...');
+                break;
+            case 'getRelation':
+                 addMessage('bot', `Perfect. Who is this visa application for?`);
+                 addMessage('system', 
+                    <RadioGroup onValueChange={(value) => {
+                        setUserDetails(prev => ({ ...prev, relation: value }));
+                        addMessage('user', `Application for: ${value}`);
+                        setStep('showDocuments');
+                    }} className="bg-muted p-4 rounded-lg">
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="Wife" id="r1" />
+                            <Label htmlFor="r1">Wife</Label>
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="Child" id="r2" />
+                            <Label htmlFor="r2">Child</Label>
+                        </div>
+                    </RadioGroup>
+                );
+                break;
+            case 'showDocuments':
+                const documentsForWife = [
+                    "Sponsor's Passport & Visa copy",
+                    "Sponsor's Emirates ID copy",
+                    "Wife's Passport copy",
+                    "Wife's Photo (white background)",
+                    "Attested Marriage Certificate",
+                ];
+                const documentsForChild = [
+                    "Sponsor's Passport & Visa copy",
+                    "Sponsor's Emirates ID copy",
+                    "Child's Passport copy",
+                    "Child's Photo (white background)",
+                    "Attested Birth Certificate",
+                    "Sponsor's Labour Contract / Salary Certificate"
+                ];
+
+                const documentList = userDetails.relation === 'Wife' ? documentsForWife : documentsForChild;
                 
+                addMessage('bot', (
+                    <div className="space-y-3">
+                        <div className="flex items-center gap-2 font-semibold">
+                           <FileText className="h-5 w-5 text-primary"/> 
+                           Required Documents for {userDetails.relation}:
+                        </div>
+                        <ul className="space-y-2 text-sm pl-4">
+                            {documentList.map((doc, i) => (
+                                <li key={i} className="flex items-center gap-2">
+                                    <CheckCircle className="h-4 w-4 text-green-500" />
+                                    <span>{doc}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="text-xs pt-2">Our team will contact you to collect these documents. Please confirm to proceed.</p>
+                    </div>
+                ));
+                 addMessage('system', 
+                    <Button onClick={() => {
+                        addMessage('user', 'Confirmed, please proceed.');
+                        setStep('sending');
+                    }}>
+                        Confirm and Submit Application
+                    </Button>
+                );
+                break;
+            case 'sending':
+                addMessage('bot', 'Excellent. Please wait a moment while I submit your initial application...');
                 try {
-                    await sendVisaApplicationEmail({ name: userDetails.name, email: userDetails.email });
+                    await sendVisaApplicationEmail({ 
+                        name: userDetails.name, 
+                        email: userDetails.email, 
+                        relation: userDetails.relation 
+                    });
                     await new Promise(res => setTimeout(res, 1000));
-                    addMessage('bot', 'Your application has been submitted successfully! Our team will contact you shortly.');
+                    addMessage('bot', 'Your application has been submitted successfully! Our team will contact you at your email address shortly with the next steps.');
                     setStep('completed');
                 } catch (error) {
                     addMessage('bot', 'I apologize, but there was an error submitting your application. Please try again later or contact us directly.');
                     setStep('failed');
-                } finally {
-                    setIsLoading(false);
                 }
-            }
-        };
-        handleNextStep();
-    }, [step, userDetails.name]);
+                break;
+        }
+        setIsLoading(false);
+    }
+    
+    useEffect(() => {
+        // This effect triggers the next step in the conversation automatically
+        // when the 'step' state changes, except for manual user inputs.
+        if(step === 'getName' || step === 'getEmail' || step === 'getRelation' || step === 'showDocuments' || step === 'sending') {
+           handleNextStep();
+        }
+    }, [step, userDetails.name]); // Rerun when step changes
 
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -97,7 +168,7 @@ export const VisaChatBot = () => {
         setInput('');
 
         if (step === 'initial') {
-            const positiveResponse = /yes|yeah|yep|sure|ok/i.test(userInput);
+            const positiveResponse = /yes|yeah|yep|sure|ok|ready/i.test(userInput);
             if (positiveResponse) {
                 setStep('getName');
             } else {
@@ -109,12 +180,16 @@ export const VisaChatBot = () => {
         } else if (step === 'getEmail') {
              if (/\S+@\S+\.\S+/.test(userInput)) {
                 setUserDetails(prev => ({ ...prev, email: userInput }));
-                setStep('sending');
+                setStep('getRelation');
             } else {
                  addMessage('bot', "That doesn't look like a valid email address. Could you please provide a correct one?");
             }
         }
     };
+    
+    const isInputDisabled = () => {
+       return isLoading || step === 'getRelation' || step === 'showDocuments' || step === 'sending' || step === 'completed' || step === 'failed';
+    }
 
     return (
         <div className="flex flex-col h-full bg-background">
@@ -122,18 +197,23 @@ export const VisaChatBot = () => {
                 <Bot className="h-8 w-8 text-primary" />
                 <div>
                     <h2 className="text-lg font-bold">Al Raha Assistant</h2>
-                    <p className="text-sm text-muted-foreground">Visa Application</p>
+                    <p className="text-sm text-muted-foreground">Family Visa Application</p>
                 </div>
             </div>
-            <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
-                <div className="space-y-4">
+            <ScrollArea className="flex-1" ref={scrollAreaRef}>
+                <div className="space-y-4 p-4">
                     {messages.map((msg, index) => (
                         <div
                             key={index}
                             className={cn('flex items-end gap-2', msg.role === 'user' ? 'justify-end' : 'justify-start')}
                         >
-                            {msg.role === 'bot' && <Bot className="h-6 w-6 text-primary shrink-0" />}
-                            <div className={cn('p-3 rounded-lg max-w-xs md:max-w-md break-words', msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>
+                            {msg.role === 'bot' && <Bot className="h-6 w-6 text-primary shrink-0 self-start" />}
+                            <div className={cn(
+                                'p-3 rounded-lg max-w-xs md:max-w-md break-words', 
+                                msg.role === 'user' && 'bg-primary text-primary-foreground',
+                                msg.role === 'bot' && 'bg-muted',
+                                msg.role === 'system' && 'bg-transparent p-0'
+                                )}>
                                 {msg.content}
                             </div>
                             {msg.role === 'user' && <User className="h-6 w-6 text-muted-foreground shrink-0" />}
@@ -154,11 +234,11 @@ export const VisaChatBot = () => {
                     <Input
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        placeholder="Type your message..."
+                        placeholder={isInputDisabled() ? "Please follow the steps above" : "Type your message..."}
                         autoComplete="off"
-                        disabled={isLoading || step === 'completed' || step === 'failed'}
+                        disabled={isInputDisabled()}
                     />
-                    <Button type="submit" size="icon" disabled={isLoading || !input.trim() || step === 'completed' || step === 'failed'}>
+                    <Button type="submit" size="icon" disabled={isInputDisabled() || !input.trim()}>
                         <Send className="h-4 w-4" />
                         <span className="sr-only">Send</span>
                     </Button>
