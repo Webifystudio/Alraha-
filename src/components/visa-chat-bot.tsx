@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { sendVisaApplicationEmail } from '@/lib/mail';
 import { useToast } from '@/hooks/use-toast';
-import { Send, Bot, User, Loader2, FileText, CheckCircle, Phone } from 'lucide-react';
+import { Send, Bot, User, Loader2, FileText, CheckCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
@@ -24,7 +24,7 @@ type ChatStep = 'initial' | 'getName' | 'getEmail' | 'getPhone' | 'getRelation' 
 const initialMessages: ChatMessage[] = [
     {
         role: 'bot',
-        content: "Hello! I'm here to help you start your Family Visa application. Are you ready to begin?",
+        content: "Hello! I'm here to help you start your Visa application. Are you ready to begin?",
     }
 ];
 
@@ -55,27 +55,31 @@ export const VisaChatBot = () => {
 
     useEffect(scrollToBottom, [messages]);
     
-    const handleNextStep = async () => {
+    const handleNextStep = async (currentStep: ChatStep, detail?: string) => {
         setIsLoading(true);
         await new Promise(res => setTimeout(res, 500));
+        let nextStep = currentStep;
 
-        switch (step) {
+        switch (currentStep) {
+            case 'initial':
+                 addMessage('bot', 'Great! What is your full name?');
+                 nextStep = 'getName';
+                 break;
             case 'getName':
-                addMessage('bot', 'Great! What is your full name?');
+                addMessage('bot', `Thank you, ${detail}. What is your email address?`);
+                nextStep = 'getEmail';
                 break;
             case 'getEmail':
-                addMessage('bot', `Thank you, ${userDetails.name}. What is your email address?`);
+                addMessage('bot', `Thanks. What is a good contact number to reach you at?`);
+                nextStep = 'getPhone';
                 break;
             case 'getPhone':
-                addMessage('bot', `Thanks. What is a good contact number to reach you at?`);
-                break;
-            case 'getRelation':
                  addMessage('bot', `Perfect. Who is this visa application for?`);
                  addMessage('system', 
                     <RadioGroup onValueChange={(value) => {
                         setUserDetails(prev => ({ ...prev, relation: value }));
                         addMessage('user', `Application for: ${value}`);
-                        setStep('showDocuments');
+                        handleNextStep('getRelation', value);
                     }} className="bg-muted p-4 rounded-lg">
                         <div className="flex items-center space-x-2">
                             <RadioGroupItem value="Wife" id="r1" />
@@ -85,11 +89,16 @@ export const VisaChatBot = () => {
                             <RadioGroupItem value="Child" id="r2" />
                             <Label htmlFor="r2">Child</Label>
                         </div>
+                         <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="Company Visa" id="r3" />
+                            <Label htmlFor="r3">Company Visa (for Business Setup)</Label>
+                        </div>
                     </RadioGroup>
                 );
+                 nextStep = 'getRelation';
                 break;
-            case 'showDocuments':
-                const documentsForWife = [
+            case 'getRelation':
+                 const documentsForWife = [
                     "Sponsor's Passport & Visa copy",
                     "Sponsor's Emirates ID copy",
                     "Wife's Passport copy",
@@ -104,14 +113,23 @@ export const VisaChatBot = () => {
                     "Attested Birth Certificate",
                     "Sponsor's Labour Contract / Salary Certificate"
                 ];
+                const documentsForCompany = [
+                    "Company visa for business setup",
+                    "Passport",
+                    "Emirates ID",
+                    "Visa copy"
+                ];
 
-                const documentList = userDetails.relation === 'Wife' ? documentsForWife : documentsForChild;
+                let documentList: string[] = [];
+                if(detail === 'Wife') documentList = documentsForWife;
+                else if (detail === 'Child') documentList = documentsForChild;
+                else if (detail === 'Company Visa') documentList = documentsForCompany;
                 
                 addMessage('bot', (
                     <div className="space-y-3">
                         <div className="flex items-center gap-2 font-semibold">
                            <FileText className="h-5 w-5 text-primary"/> 
-                           Required Documents for {userDetails.relation}:
+                           Required Documents for {detail}:
                         </div>
                         <ul className="space-y-2 text-sm pl-4">
                             {documentList.map((doc, i) => (
@@ -127,13 +145,15 @@ export const VisaChatBot = () => {
                  addMessage('system', 
                     <Button onClick={() => {
                         addMessage('user', 'Confirmed, please proceed.');
-                        setStep('sending');
+                        handleNextStep('showDocuments');
                     }}>
                         Confirm and Submit Application
                     </Button>
                 );
+                nextStep = 'showDocuments';
                 break;
-            case 'sending':
+
+            case 'showDocuments':
                 addMessage('bot', 'Excellent. Please wait a moment while I submit your initial application...');
                 try {
                     await sendVisaApplicationEmail({ 
@@ -144,34 +164,16 @@ export const VisaChatBot = () => {
                     });
                     await new Promise(res => setTimeout(res, 1000));
                     addMessage('bot', 'Your application has been submitted successfully! Our team will contact you at your email address shortly with the next steps.');
-                    setStep('completed');
+                    nextStep = 'completed';
                 } catch (error) {
                     addMessage('bot', 'I apologize, but there was an error submitting your application. Please try again later or contact us directly.');
-                    setStep('failed');
+                    nextStep = 'failed';
                 }
                 break;
         }
+        setStep(nextStep);
         setIsLoading(false);
     }
-    
-    useEffect(() => {
-        if(step !== 'initial' && step !== 'getName' && step !== 'getEmail' && step !== 'getPhone') {
-           handleNextStep();
-        }
-    }, [step]); 
-    
-    useEffect(() => {
-        if(userDetails.name && step === 'getName') setStep('getEmail');
-    }, [userDetails.name, step]);
-
-    useEffect(() => {
-        if(userDetails.email && step === 'getEmail') setStep('getPhone');
-    }, [userDetails.email, step]);
-
-    useEffect(() => {
-        if(userDetails.phone && step === 'getPhone') setStep('getRelation');
-    }, [userDetails.phone, step]);
-
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -184,21 +186,23 @@ export const VisaChatBot = () => {
         if (step === 'initial') {
             const positiveResponse = /yes|yeah|yep|sure|ok|ready/i.test(userInput);
             if (positiveResponse) {
-                setStep('getName');
-                 handleNextStep();
+                handleNextStep('initial');
             } else {
                 addMessage('bot', "No problem. If you change your mind, just say 'yes'. For any other questions, please visit our contact page.");
             }
         } else if (step === 'getName') {
             setUserDetails(prev => ({ ...prev, name: userInput }));
+            handleNextStep('getName', userInput);
         } else if (step === 'getEmail') {
              if (/\S+@\S+\.\S+/.test(userInput)) {
                 setUserDetails(prev => ({ ...prev, email: userInput }));
+                handleNextStep('getEmail');
             } else {
                  addMessage('bot', "That doesn't look like a valid email address. Could you please provide a correct one?");
             }
         } else if (step === 'getPhone') {
             setUserDetails(prev => ({ ...prev, phone: userInput }));
+            handleNextStep('getPhone');
         }
     };
     

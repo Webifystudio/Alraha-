@@ -59,7 +59,18 @@ export async function sendVisaApplicationEmail({ name, email, phone, relation }:
       "Attested Birth Certificate",
       "Sponsor's Labour Contract / Salary Certificate"
   ];
-  const requiredDocs = relation === 'Wife' ? documentsForWife : documentsForChild;
+   const documentsForCompany = [
+      "Company visa for business setup",
+      "Passport",
+      "Emirates ID",
+      "Visa copy"
+  ];
+
+  let requiredDocs: string[] = [];
+  if(relation === 'Wife') requiredDocs = documentsForWife;
+  else if (relation === 'Child') requiredDocs = documentsForChild;
+  else if (relation === 'Company Visa') requiredDocs = documentsForCompany;
+
 
   const emailHtml = `
     <html lang="en">
@@ -140,8 +151,8 @@ export async function sendVisaApplicationEmail({ name, email, phone, relation }:
                 <h1>Al Raha Document Clearing</h1>
             </div>
             <div class="content">
-                <h2>New Family Visa Application (${relation})</h2>
-                <p>A new application has been submitted via the Al Raha AI Assistant. Please find the applicant's details below and follow up accordingly.</p>
+                <h2>New Visa Application (${relation})</h2>
+                <p>A new application has been submitted via the mtx AI Assistant. Please find the applicant's details below and follow up accordingly.</p>
                 <div class="info-box">
                     <p><strong>Applicant Name:</strong> ${name}</p>
                     <p><strong>Applicant Email:</strong> <a href="mailto:${email}" style="color: #9400D3; text-decoration: none;">${email}</a></p>
@@ -167,9 +178,9 @@ export async function sendVisaApplicationEmail({ name, email, phone, relation }:
   const mailOptions = {
     from: `"mtx Visa Bot" <${USER_EMAIL}>`,
     to: VISA_RECIPIENT_EMAIL,
-    subject: `New Family Visa Application for ${relation} from ${name}`,
+    subject: `New Visa Application for ${relation} from ${name}`,
     html: emailHtml,
-    text: `A new visa application has been submitted.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nRelation: ${relation}`,
+    text: `A new visa application has been submitted.\n\Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nRelation: ${relation}`,
   };
 
   try {
