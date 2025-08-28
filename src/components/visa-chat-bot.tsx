@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { sendVisaApplicationEmail } from '@/lib/mail';
 import { useToast } from '@/hooks/use-toast';
-import { Send, Bot, User, Loader2, FileText, CheckCircle } from 'lucide-react';
+import { Send, Bot, User, Loader2, FileText, CheckCircle, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
@@ -19,7 +19,7 @@ interface ChatMessage {
     content: string | React.ReactNode;
 }
 
-type ChatStep = 'initial' | 'getName' | 'getEmail' | 'getRelation' | 'showDocuments' | 'sending' | 'completed' | 'failed';
+type ChatStep = 'initial' | 'getName' | 'getEmail' | 'getPhone' | 'getRelation' | 'showDocuments' | 'sending' | 'completed' | 'failed';
 
 const initialMessages: ChatMessage[] = [
     {
@@ -33,7 +33,7 @@ export const VisaChatBot = () => {
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [step, setStep] = useState<ChatStep>('initial');
-    const [userDetails, setUserDetails] = useState({ name: '', email: '', relation: '' });
+    const [userDetails, setUserDetails] = useState({ name: '', email: '', phone: '', relation: '' });
     const { toast } = useToast();
     const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -65,6 +65,9 @@ export const VisaChatBot = () => {
                 break;
             case 'getEmail':
                 addMessage('bot', `Thank you, ${userDetails.name}. What is your email address?`);
+                break;
+            case 'getPhone':
+                addMessage('bot', `Thanks. What is a good contact number to reach you at?`);
                 break;
             case 'getRelation':
                  addMessage('bot', `Perfect. Who is this visa application for?`);
@@ -135,7 +138,8 @@ export const VisaChatBot = () => {
                 try {
                     await sendVisaApplicationEmail({ 
                         name: userDetails.name, 
-                        email: userDetails.email, 
+                        email: userDetails.email,
+                        phone: userDetails.phone,
                         relation: userDetails.relation 
                     });
                     await new Promise(res => setTimeout(res, 1000));
@@ -151,12 +155,22 @@ export const VisaChatBot = () => {
     }
     
     useEffect(() => {
-        // This effect triggers the next step in the conversation automatically
-        // when the 'step' state changes, except for manual user inputs.
-        if(step === 'getName' || step === 'getEmail' || step === 'getRelation' || step === 'showDocuments' || step === 'sending') {
+        if(step !== 'initial' && step !== 'getName' && step !== 'getEmail' && step !== 'getPhone') {
            handleNextStep();
         }
-    }, [step, userDetails.name]); // Rerun when step changes
+    }, [step]); 
+    
+    useEffect(() => {
+        if(userDetails.name && step === 'getName') setStep('getEmail');
+    }, [userDetails.name, step]);
+
+    useEffect(() => {
+        if(userDetails.email && step === 'getEmail') setStep('getPhone');
+    }, [userDetails.email, step]);
+
+    useEffect(() => {
+        if(userDetails.phone && step === 'getPhone') setStep('getRelation');
+    }, [userDetails.phone, step]);
 
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -171,19 +185,20 @@ export const VisaChatBot = () => {
             const positiveResponse = /yes|yeah|yep|sure|ok|ready/i.test(userInput);
             if (positiveResponse) {
                 setStep('getName');
+                 handleNextStep();
             } else {
                 addMessage('bot', "No problem. If you change your mind, just say 'yes'. For any other questions, please visit our contact page.");
             }
         } else if (step === 'getName') {
             setUserDetails(prev => ({ ...prev, name: userInput }));
-            setStep('getEmail');
         } else if (step === 'getEmail') {
              if (/\S+@\S+\.\S+/.test(userInput)) {
                 setUserDetails(prev => ({ ...prev, email: userInput }));
-                setStep('getRelation');
             } else {
                  addMessage('bot', "That doesn't look like a valid email address. Could you please provide a correct one?");
             }
+        } else if (step === 'getPhone') {
+            setUserDetails(prev => ({ ...prev, phone: userInput }));
         }
     };
     
@@ -193,11 +208,13 @@ export const VisaChatBot = () => {
 
     return (
         <div className="flex flex-col h-full bg-background">
-            <div className="p-4 border-b flex items-center gap-3">
-                <Bot className="h-8 w-8 text-primary" />
+            <div className="p-4 border-b flex items-center gap-3 bg-muted/50">
+                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Bot className="h-7 w-7 text-primary" />
+                </div>
                 <div>
-                    <h2 className="text-lg font-bold">Al Raha Assistant</h2>
-                    <p className="text-sm text-muted-foreground">Family Visa Application</p>
+                    <h2 className="text-lg font-bold">mtx</h2>
+                    <p className="text-sm text-muted-foreground">Family Visa Assistant</p>
                 </div>
             </div>
             <ScrollArea className="flex-1" ref={scrollAreaRef}>
@@ -207,29 +224,29 @@ export const VisaChatBot = () => {
                             key={index}
                             className={cn('flex items-end gap-2', msg.role === 'user' ? 'justify-end' : 'justify-start')}
                         >
-                            {msg.role === 'bot' && <Bot className="h-6 w-6 text-primary shrink-0 self-start" />}
+                            {msg.role === 'bot' && <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0"><Bot className="h-5 w-5 text-primary" /></div>}
                             <div className={cn(
-                                'p-3 rounded-lg max-w-xs md:max-w-md break-words', 
+                                'p-3 rounded-lg max-w-xs md:max-w-md break-words shadow-sm', 
                                 msg.role === 'user' && 'bg-primary text-primary-foreground',
                                 msg.role === 'bot' && 'bg-muted',
-                                msg.role === 'system' && 'bg-transparent p-0'
+                                msg.role === 'system' && 'bg-transparent p-0 shadow-none'
                                 )}>
                                 {msg.content}
                             </div>
-                            {msg.role === 'user' && <User className="h-6 w-6 text-muted-foreground shrink-0" />}
+                             {msg.role === 'user' && <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center shrink-0"><User className="h-5 w-5 text-muted-foreground" /></div>}
                         </div>
                     ))}
                     {isLoading && (
                         <div className="flex items-end gap-2 justify-start">
-                            <Bot className="h-6 w-6 text-primary shrink-0" />
-                            <div className="p-3 rounded-lg bg-muted flex items-center justify-center">
+                            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0"><Bot className="h-5 w-5 text-primary" /></div>
+                            <div className="p-3 rounded-lg bg-muted flex items-center justify-center shadow-sm">
                                 <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
                             </div>
                         </div>
                     )}
                 </div>
             </ScrollArea>
-            <div className="p-4 border-t">
+            <div className="p-4 border-t bg-muted/50">
                 <form onSubmit={handleSubmit} className="flex items-center gap-2">
                     <Input
                         value={input}

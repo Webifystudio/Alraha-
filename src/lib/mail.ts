@@ -43,7 +43,7 @@ export async function sendContactEmail(formData: FormData) {
   }
 }
 
-export async function sendVisaApplicationEmail({ name, email, relation }: { name: string; email: string; relation: string; }) {
+export async function sendVisaApplicationEmail({ name, email, phone, relation }: { name: string; email: string; phone: string; relation: string; }) {
   const documentsForWife = [
       "Sponsor's Passport & Visa copy",
       "Sponsor's Emirates ID copy",
@@ -145,6 +145,7 @@ export async function sendVisaApplicationEmail({ name, email, relation }: { name
                 <div class="info-box">
                     <p><strong>Applicant Name:</strong> ${name}</p>
                     <p><strong>Applicant Email:</strong> <a href="mailto:${email}" style="color: #9400D3; text-decoration: none;">${email}</a></p>
+                    <p><strong>Contact Number:</strong> ${phone}</p>
                     <p><strong>Application For:</strong> ${relation}</p>
                 </div>
                  <div class="document-list">
@@ -157,18 +158,18 @@ export async function sendVisaApplicationEmail({ name, email, relation }: { name
         </div>
         <div class="footer">
             <p>This is an automated notification from <a href="#">alraha.com</a></p>
-            <p>&copy; ${new Date().getFullYear()} Al Raha. Powered by Matrix.</p>
+            <p>&copy; ${new Date().getFullYear()} Al Raha. Powered by mtx.</p>
         </div>
     </body>
     </html>
   `;
 
   const mailOptions = {
-    from: `"Al Raha Visa Bot" <${USER_EMAIL}>`,
+    from: `"mtx Visa Bot" <${USER_EMAIL}>`,
     to: VISA_RECIPIENT_EMAIL,
     subject: `New Family Visa Application for ${relation} from ${name}`,
     html: emailHtml,
-    text: `A new visa application has been submitted.\n\nName: ${name}\nEmail: ${email}\nRelation: ${relation}`,
+    text: `A new visa application has been submitted.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nRelation: ${relation}`,
   };
 
   try {
