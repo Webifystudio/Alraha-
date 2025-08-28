@@ -42,8 +42,8 @@ const staticServices: Service[] = [
     },
     {
         id: '4',
-        title: 'Document Attestation',
-        description: 'Reliable and fast attestation services for all your important documents.',
+        title: 'Company Visa',
+        description: 'Reliable and fast visa services for your business setup and employee needs.',
         imageUrl: 'https://i.ibb.co/5XqHNmGs/al-family.jpg'
     }
 ];
