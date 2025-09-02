@@ -43,34 +43,19 @@ export async function sendContactEmail(formData: FormData) {
   }
 }
 
-export async function sendVisaApplicationEmail({ name, email, phone, relation }: { name: string; email: string; phone: string; relation: string; }) {
-  const documentsForWife = [
-      "Sponsor's Passport & Visa copy",
-      "Sponsor's Emirates ID copy",
-      "Wife's Passport copy",
-      "Wife's Photo (white background)",
-      "Attested Marriage Certificate",
-  ];
-  const documentsForChild = [
-      "Sponsor's Passport & Visa copy",
-      "Sponsor's Emirates ID copy",
-      "Child's Passport copy",
-      "Child's Photo (white background)",
-      "Attested Birth Certificate",
-      "Sponsor's Labour Contract / Salary Certificate"
-  ];
-   const documentsForCompany = [
-      "Company visa for business setup",
-      "Passport",
-      "Emirates ID",
-      "Visa copy"
-  ];
+interface VisaApplicationDetails {
+    name: string;
+    email: string;
+    phone: string;
+    whatsapp: string;
+    relation: string;
+    visaType: string;
+    documents: string[];
+}
 
-  let requiredDocs: string[] = [];
-  if(relation === 'Wife') requiredDocs = documentsForWife;
-  else if (relation === 'Child') requiredDocs = documentsForChild;
-  else if (relation === 'Company Visa') requiredDocs = documentsForCompany;
-
+export async function sendVisaApplicationEmail(details: VisaApplicationDetails) {
+  
+  const { name, email, phone, whatsapp, relation, visaType, documents } = details;
 
   const emailHtml = `
     <html lang="en">
@@ -151,18 +136,19 @@ export async function sendVisaApplicationEmail({ name, email, phone, relation }:
                 <h1>Al Raha Document Clearing</h1>
             </div>
             <div class="content">
-                <h2>New Visa Application (${relation})</h2>
+                <h2>New ${visaType} Application</h2>
                 <p>A new application has been submitted via the mtx AI Assistant. Please find the applicant's details below and follow up accordingly.</p>
                 <div class="info-box">
                     <p><strong>Applicant Name:</strong> ${name}</p>
                     <p><strong>Applicant Email:</strong> <a href="mailto:${email}" style="color: #9400D3; text-decoration: none;">${email}</a></p>
                     <p><strong>Contact Number:</strong> ${phone}</p>
+                    <p><strong>WhatsApp Number:</strong> ${whatsapp}</p>
                     <p><strong>Application For:</strong> ${relation}</p>
                 </div>
                  <div class="document-list">
                     <h3>Documents to Request:</h3>
                     <ul>
-                       ${requiredDocs.map(doc => `<li>${doc}</li>`).join('')}
+                       ${documents.map(doc => `<li>${doc}</li>`).join('')}
                     </ul>
                 </div>
             </div>
@@ -178,9 +164,9 @@ export async function sendVisaApplicationEmail({ name, email, phone, relation }:
   const mailOptions = {
     from: `"mtx Visa Bot" <${USER_EMAIL}>`,
     to: VISA_RECIPIENT_EMAIL,
-    subject: `New Visa Application for ${relation} from ${name}`,
+    subject: `New ${visaType} Application from ${name}`,
     html: emailHtml,
-    text: `A new visa application has been submitted.\n\Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nRelation: ${relation}`,
+    text: `A new visa application has been submitted.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nWhatsApp: ${whatsapp}\nVisa Type: ${visaType}\nFor: ${relation}`,
   };
 
   try {
@@ -191,3 +177,5 @@ export async function sendVisaApplicationEmail({ name, email, phone, relation }:
     throw new Error('Failed to send visa application email.');
   }
 }
+
+    

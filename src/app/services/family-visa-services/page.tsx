@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -6,10 +7,26 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { ArrowLeft, CheckCircle, ShieldCheck, Users } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { VisaChatBot } from '@/components/visa-chat-bot';
+import { ApplicationChatBot } from '@/components/application-chat-bot';
 
 export default function FamilyVisaPage() {
   const [isChatOpen, setIsChatOpen] = useState(false);
+
+  const documentsForWife = [
+    "Sponsor's Passport & Visa copy",
+    "Sponsor's Emirates ID copy",
+    "Wife's Passport copy",
+    "Wife's Photo (white background)",
+    "Attested Marriage Certificate",
+  ];
+  const documentsForChild = [
+    "Sponsor's Passport & Visa copy",
+    "Sponsor's Emirates ID copy",
+    "Child's Passport copy",
+    "Child's Photo (white background)",
+    "Attested Birth Certificate",
+    "Sponsor's Labour Contract / Salary Certificate"
+  ];
 
   return (
     <div className="bg-background text-foreground min-h-screen">
@@ -113,11 +130,19 @@ export default function FamilyVisaPage() {
       <Dialog open={isChatOpen} onOpenChange={setIsChatOpen}>
         <DialogContent className="p-0 border-0 max-w-lg h-[80vh] flex flex-col">
             <DialogHeader className="p-4 border-b">
-                 <DialogTitle className="sr-only">Visa Application Chat</DialogTitle>
+                 <DialogTitle>Family Visa Application</DialogTitle>
             </DialogHeader>
-            <VisaChatBot />
+            <ApplicationChatBot 
+              visaType="Family Visa"
+              relationOptions={[
+                { value: 'Wife', label: 'Wife', documents: documentsForWife },
+                { value: 'Child', label: 'Child', documents: documentsForChild },
+              ]}
+             />
         </DialogContent>
       </Dialog>
     </div>
   );
 }
+
+    
