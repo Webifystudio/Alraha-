@@ -27,24 +27,6 @@ const staticServices: Service[] = [
         title: 'Family Visa Services',
         description: 'Expert assistance for all your family visa needs, ensuring a smooth process.',
         imageUrl: 'https://i.ibb.co/5XqHNmGs/al-family.jpg'
-    },
-    {
-        id: '2',
-        title: 'Newborn Visa',
-        description: 'Quick and efficient processing for your newborn\'s visa application.',
-        imageUrl: 'https://i.ibb.co/dwmg2MZQ/al-new-bon.jpg'
-    },
-    {
-        id: '3',
-        title: 'Transit Visa',
-        description: 'Seamless processing for your transit visa requirements in the UAE.',
-        imageUrl: 'https://i.ibb.co/4RfKz5mz/do-i-need-a-visa-to-transit-in-dubai-or-abudhabi-1595239318.jpg'
-    },
-    {
-        id: '4',
-        title: 'Company Visa',
-        description: 'Reliable and fast visa services for your business setup and employee needs.',
-        imageUrl: 'https://i.ibb.co/5XqHNmGs/al-family.jpg'
     }
 ];
 
@@ -314,5 +296,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
