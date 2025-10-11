@@ -5,7 +5,7 @@ import nodemailer from 'nodemailer';
 
 // NOTE: Using environment variables for credentials is highly recommended for security.
 const USER_EMAIL = 'clixforbusiness@gmail.com';
-const APP_PASSWORD = 'zvll vddd gvxb lllz';
+const APP_PASSWORD = 'uxkx twrm jfoa ybng';
 const RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
 const VISA_RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
 
