@@ -61,6 +61,14 @@ interface FamilyVisaApplicationDetails {
     gender: string;
 }
 
+interface BusinessSetupApplicationDetails {
+    name: string;
+    email: string;
+    phone: string;
+    whatsapp?: string;
+}
+
+
 export async function sendFamilyVisaApplicationEmail(details: FamilyVisaApplicationDetails) {
     const { name, email, phone, whatsapp, gender } = details;
 
@@ -75,6 +83,30 @@ export async function sendFamilyVisaApplicationEmail(details: FamilyVisaApplicat
             <p><strong>Phone:</strong> ${phone}</p>
             ${whatsapp ? `<p><strong>WhatsApp:</strong> ${whatsapp}</p>` : ''}
             <p><strong>Gender:</strong> ${gender}</p>
+        `,
+    };
+
+    try {
+        await transporter.sendMail(mailOptions);
+    } catch (error) {
+        console.error('Nodemailer error:', error);
+        throw new Error('Failed to send application email.');
+    }
+}
+
+export async function sendBusinessSetupApplicationEmail(details: BusinessSetupApplicationDetails) {
+    const { name, email, phone, whatsapp } = details;
+
+    const mailOptions = {
+        from: `"Al Raha Apply Form" <${USER_EMAIL}>`,
+        to: 'akirastreamingzone@gmail.com',
+        subject: `New Business Setup Inquiry from ${name}`,
+        html: `
+            <h2>New Business Setup Inquiry</h2>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            ${whatsapp ? `<p><strong>WhatsApp:</strong> ${whatsapp}</p>` : ''}
         `,
     };
 
