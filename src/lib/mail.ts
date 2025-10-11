@@ -66,6 +66,7 @@ interface BusinessSetupApplicationDetails {
     email: string;
     phone: string;
     whatsapp?: string;
+    gender: string;
 }
 
 
@@ -117,19 +118,43 @@ export async function sendFamilyVisaApplicationEmail(details: FamilyVisaApplicat
 }
 
 export async function sendBusinessSetupApplicationEmail(details: BusinessSetupApplicationDetails) {
-    const { name, email, phone, whatsapp } = details;
+    const { name, email, phone, whatsapp, gender } = details;
+
+    const emailHtml = `
+    <body style="font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4;">
+        <div style="max-width: 600px; margin: auto; background: #fff; padding: 20px; border-top: 3px solid #007bff;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="https://i.ibb.co/1YfgbrVk/images-3.png" alt="Success" style="width: 50px; height: 50px;">
+                <h2 style="font-size: 24px; color: #333;">A new application has been submitted</h2>
+            </div>
+            <hr style="border: none; border-top: 1px solid #eee;">
+            <div style="margin-top: 20px;">
+                <h3 style="font-size: 18px; color: #333;">Application Type</h3>
+                <p style="color: #555;">Business Setup Inquiry</p>
+            </div>
+            <div style="margin-top: 20px;">
+                <h3 style="font-size: 18px; color: #333;">Applicant Details</h3>
+                <ul style="list-style-type: none; padding: 0; color: #555;">
+                    <li style="padding-bottom: 10px;"><strong>Name:</strong> ${name}</li>
+                    <li style="padding-bottom: 10px;"><strong>Email:</strong> ${email}</li>
+                    <li style="padding-bottom: 10px;"><strong>Phone:</strong> ${phone}</li>
+                    ${whatsapp ? `<li style="padding-bottom: 10px;"><strong>WhatsApp:</strong> ${whatsapp}</li>` : ''}
+                    <li style="padding-bottom: 10px;"><strong>Gender:</strong> ${gender}</li>
+                </ul>
+            </div>
+            <hr style="border: none; border-top: 1px solid #eee;">
+            <div style="text-align: center; margin-top: 20px; font-size: 12px; color: #999;">
+                <p>Email Automated By Clix Studio</p>
+            </div>
+        </div>
+    </body>`;
+
 
     const mailOptions = {
         from: `"Al Raha Apply Form" <${USER_EMAIL}>`,
         to: 'akirastreamingzone@gmail.com',
         subject: `New Business Setup Inquiry from ${name}`,
-        html: `
-            <h2>New Business Setup Inquiry</h2>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Phone:</strong> ${phone}</p>
-            ${whatsapp ? `<p><strong>WhatsApp:</strong> ${whatsapp}</p>` : ''}
-        `,
+        html: emailHtml,
     };
 
     try {

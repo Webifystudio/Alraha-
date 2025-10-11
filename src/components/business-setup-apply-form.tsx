@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { sendBusinessSetupApplicationEmail } from '@/lib/mail';
 
@@ -15,6 +16,7 @@ const formSchema = z.object({
   phone: z.string().min(10, { message: 'Please enter a valid phone number.' }),
   whatsapp: z.string().optional(),
   email: z.string().email({ message: 'Please enter a valid email.' }),
+  gender: z.enum(['Male', 'Female', 'Other'], { required_error: 'Please select a gender.' }),
 });
 
 export function BusinessSetupApplyForm({ setOpen }: { setOpen: (open: boolean) => void }) {
@@ -99,6 +101,28 @@ export function BusinessSetupApplyForm({ setOpen }: { setOpen: (open: boolean) =
               <FormControl>
                 <Input placeholder="your.email@example.com" {...field} />
               </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="gender"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Gender</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select your gender" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="Male">Male</SelectItem>
+                  <SelectItem value="Female">Female</SelectItem>
+                  <SelectItem value="Other">Other</SelectItem>
+                </SelectContent>
+              </Select>
               <FormMessage />
             </FormItem>
           )}
