@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { ContactForm } from "@/components/contact-form";
 import { useState, useEffect } from 'react';
 import { db } from '@/lib/firebase';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { AnimatedServiceCarousel } from "@/components/ui/animated-service-carousel";
 
 interface Service {
@@ -88,6 +88,42 @@ const Footer = () => (
 );
 
 export default function Home() {
+  const [averageRating, setAverageRating] = useState(5.0);
+  const [totalReviews, setTotalReviews] = useState(0);
+  const [isLoadingTestimonials, setIsLoadingTestimonials] = useState(true);
+
+  useEffect(() => {
+    const q = query(collection(db, 'testimonials'));
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+        const testimonials = querySnapshot.docs.map(doc => doc.data());
+        if (testimonials.length > 0) {
+            const totalRating = testimonials.reduce((acc, t) => acc + (t.rating || 0), 0);
+            const avg = totalRating / testimonials.length;
+            setAverageRating(Math.round(avg * 10) / 10);
+            setTotalReviews(testimonials.length);
+        } else {
+            setAverageRating(5.0);
+            setTotalReviews(0);
+        }
+        setIsLoadingTestimonials(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  const StarRating = ({ rating }: { rating: number }) => (
+    <div className="flex text-yellow-400">
+        {[...Array(5)].map((_, i) => {
+            const ratingValue = i + 1;
+            return (
+                <Star 
+                    key={i} 
+                    className={`h-8 w-8 ${ratingValue <= Math.round(rating) ? 'fill-current' : ''}`}
+                />
+            );
+        })}
+    </div>
+);
 
   return (
     <div className="flex flex-col min-h-dvh bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-200">
@@ -249,19 +285,21 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <h2 className="text-3xl md:text-4xl font-bold">What Our Clients Say</h2>
-              <div className="flex justify-center items-center my-8">
-                <div className="flex text-yellow-400">
-                  <Star className="h-8 w-8 fill-current" />
-                  <Star className="h-8 w-8 fill-current" />
-                  <Star className="h-8 w-8 fill-current" />
-                  <Star className="h-8 w-8 fill-current" />
-                  <Star className="h-8 w-8 fill-current" />
+               {isLoadingTestimonials ? (
+                <div className="flex justify-center items-center my-8">
+                  <p>Loading ratings...</p>
                 </div>
-                <p className="ml-4 text-2xl font-bold">5.0</p>
-              </div>
-              <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
-                Based on 50+ reviews
-              </p>
+               ) : (
+                <>
+                    <div className="flex justify-center items-center my-8">
+                        <StarRating rating={averageRating} />
+                        <p className="ml-4 text-2xl font-bold">{averageRating.toFixed(1)}</p>
+                    </div>
+                    <p className="text-lg text-gray-600 dark:text-gray-400 mb-8">
+                        Based on {totalReviews} reviews
+                    </p>
+                </>
+               )}
               <Button asChild className="bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg pointer-events-auto">
                 <Link href="/testimonials">View what our client says</Link>
               </Button>
@@ -303,5 +341,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
