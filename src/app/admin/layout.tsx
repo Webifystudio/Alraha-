@@ -9,7 +9,7 @@ import { signOut } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { SidebarProvider, Sidebar, SidebarTrigger, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarFooter } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { Home, Users, LogOut, Settings, Briefcase, FileText, MountainIcon } from "lucide-react";
+import { Home, Users, LogOut, Settings, Briefcase, FileText, MountainIcon, Star } from "lucide-react";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -121,6 +121,14 @@ export default function AdminLayout({
                                 <Link href="/admin/service-pages">
                                     <FileText />
                                     <span className="group-data-[collapsible=icon]:hidden">Service Pages</span>
+                                </Link>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton asChild tooltip="Testimonials">
+                                <Link href="/admin/testimonials">
+                                    <Star />
+                                    <span className="group-data-[collapsible=icon]:hidden">Testimonials</span>
                                 </Link>
                             </SidebarMenuButton>
                         </SidebarMenuItem>
