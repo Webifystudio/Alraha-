@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Check, Library, Globe, Printer, Paintbrush, Users, FileText, Languages, Screen, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, Check, Library, Globe, Printer, Paintbrush, Users, FileText, Languages, Monitor, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -146,7 +146,7 @@ export default function FamilyVisaPage() {
                         <CardContent><p className="text-sm text-muted-foreground">High-quality printing, cloth printing, and professional graphic design.</p></CardContent>
                     </Card>
                      <Card>
-                        <CardHeader><CardTitle className="text-lg flex items-center gap-2"><Screen/>Digital Presence</CardTitle></CardHeader>
+                        <CardHeader><CardTitle className="text-lg flex items-center gap-2"><Monitor/>Digital Presence</CardTitle></CardHeader>
                         <CardContent><p className="text-sm text-muted-foreground">Web design, development, and social media marketing solutions.</p></CardContent>
                     </Card>
                 </div>
