@@ -6,8 +6,8 @@ import nodemailer from 'nodemailer';
 // NOTE: Using environment variables for credentials is highly recommended for security.
 const USER_EMAIL = 'clixforbusiness@gmail.com';
 const APP_PASSWORD = 'uxkx twrm jfoa ybng';
-const RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
-const VISA_RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
+const RECIPIENT_EMAIL = 'rahadoo786@gmail.com';
+const VISA_RECIPIENT_EMAIL = 'rahadoo786@gmail.com';
 
 
 const transporter = nodemailer.createTransport({
@@ -104,7 +104,7 @@ export async function sendFamilyVisaApplicationEmail(details: FamilyVisaApplicat
 
     const mailOptions = {
         from: `"Al Raha Apply Form" <${USER_EMAIL}>`,
-        to: 'akirastreamingzone@gmail.com',
+        to: RECIPIENT_EMAIL,
         subject: `New Family Visa Application from ${name}`,
         html: emailHtml,
     };
@@ -152,7 +152,7 @@ export async function sendBusinessSetupApplicationEmail(details: BusinessSetupAp
 
     const mailOptions = {
         from: `"Al Raha Apply Form" <${USER_EMAIL}>`,
-        to: 'akirastreamingzone@gmail.com',
+        to: RECIPIENT_EMAIL,
         subject: `New Business Setup Inquiry from ${name}`,
         html: emailHtml,
     };
