@@ -3,13 +3,13 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowLeft, Check, Library, Globe, Printer, Paintbrush } from 'lucide-react';
+import { ArrowLeft, Check, Library, Globe, Printer, Paintbrush, Users, FileText, Languages, Screen, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 const ServiceItem = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
   <li className="flex items-start gap-3">
-    <div className="flex-shrink-0">{icon}</div>
+    <div className="flex-shrink-0 mt-1">{icon}</div>
     <span>{text}</span>
   </li>
 );
@@ -52,75 +52,114 @@ export default function FamilyVisaPage() {
         </section>
 
         {/* Services Section */}
-        <section className="py-16 sm:py-24 container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            
-            <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle className="text-2xl text-primary">Family Visa Services</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-4 text-muted-foreground">
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Assistance for wife, children, parents, and other family members sponsorships." />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Complete document processing and visa application support." />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Guidance for all types of family visa renewals, adjustments, and approvals." />
-                </ul>
-              </CardContent>
-            </Card>
+        <section className="py-16 sm:py-24 bg-muted/50">
+          <div className="container mx-auto px-4 space-y-16">
 
-            <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle className="text-2xl text-primary flex items-center gap-2"><Library />Certificate Attestation Services</CardTitle>
-              </CardHeader>
-              <CardContent>
-                 <p className="text-muted-foreground mb-4">
+            {/* Family Visa Services */}
+            <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                    <div className="bg-primary/10 p-3 rounded-full"><Users className="h-6 w-6 text-primary" /></div>
+                    <h2 className="text-3xl font-bold">Family Visa Services</h2>
+                </div>
+                <div className="grid md:grid-cols-3 gap-6">
+                     <Card>
+                        <CardContent className="pt-6">
+                            <p className="text-muted-foreground">Assistance for wife, children, parents, and other family members sponsorships.</p>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardContent className="pt-6">
+                            <p className="text-muted-foreground">Complete document processing and visa application support.</p>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardContent className="pt-6">
+                            <p className="text-muted-foreground">Guidance for all types of family visa renewals, adjustments, and approvals.</p>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
+            
+            {/* Certificate Attestation */}
+            <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                    <div className="bg-primary/10 p-3 rounded-full"><FileText className="h-6 w-6 text-primary" /></div>
+                    <h2 className="text-3xl font-bold">Certificate Attestation Services</h2>
+                </div>
+                <p className="text-muted-foreground max-w-3xl">
                     We handle attestation for educational and non-educational certificates from India, Sri Lanka, the Philippines, the UK, and other countries, including:
                  </p>
-                <ul className="space-y-4 text-muted-foreground">
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="MOFA Attestation (Ministry of Foreign Affairs)" />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Embassy Attestation" />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="KHDA Attestation (for teachers and school-related documents)" />
-                   <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Educational & Personal Document Attestation" />
-                </ul>
-              </CardContent>
-            </Card>
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                     <Card>
+                        <CardHeader><CardTitle className="text-lg">MOFA Attestation</CardTitle></CardHeader>
+                        <CardContent><p className="text-sm text-muted-foreground">Ministry of Foreign Affairs</p></CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader><CardTitle className="text-lg">Embassy Attestation</CardTitle></CardHeader>
+                        <CardContent><p className="text-sm text-muted-foreground">For international use.</p></CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader><CardTitle className="text-lg">KHDA Attestation</CardTitle></CardHeader>
+                         <CardContent><p className="text-sm text-muted-foreground">For educational professionals.</p></CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader><CardTitle className="text-lg">Document Attestation</CardTitle></CardHeader>
+                        <CardContent><p className="text-sm text-muted-foreground">Educational & Personal.</p></CardContent>
+                    </Card>
+                </div>
+            </div>
 
-            <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle className="text-2xl text-primary flex items-center gap-2"><Globe />Translation Services</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-4 text-muted-foreground">
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Legal and Certified Translations for all types of documents." />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Notary Translations" />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Translation in multiple languages including German, French, Malayalam, Hindi, Urdu, and Sinhala." />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Support for power of attorney documents used both inside and outside the UAE." />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Notary and Dubai Court Services for legalization and authentication." />
-                </ul>
-              </CardContent>
-            </Card>
+            {/* Translation Services */}
+            <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                    <div className="bg-primary/10 p-3 rounded-full"><Languages className="h-6 w-6 text-primary" /></div>
+                    <h2 className="text-3xl font-bold">Translation Services</h2>
+                </div>
+                <div className="grid md:grid-cols-1 gap-6">
+                    <Card>
+                        <CardContent className="pt-6">
+                            <ul className="space-y-4 text-muted-foreground">
+                                <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Legal and Certified Translations for all types of documents." />
+                                <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Notary Translations" />
+                                <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Translation in multiple languages including German, French, Malayalam, Hindi, Urdu, and Sinhala." />
+                                <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Support for power of attorney documents used both inside and outside the UAE." />
+                                <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Notary and Dubai Court Services for legalization and authentication." />
+                            </ul>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
 
-            <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <CardHeader>
-                <CardTitle className="text-2xl text-primary flex items-center gap-2"><Printer />Printing & Design Services</CardTitle>
-              </CardHeader>
-              <CardContent>
-                 <ul className="space-y-4 text-muted-foreground">
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="High-quality printing in small or bulk quantities." />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Cloth printing, visiting cards, bill books, letterheads, timesheets, vouchers, and more." />
-                  <ServiceItem icon={<Paintbrush className="h-5 w-5 text-green-500" />} text="Professional graphic design for marketing materials." />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Web design & development services." />
-                  <ServiceItem icon={<Check className="h-5 w-5 text-green-500" />} text="Social media marketing solutions to grow your online presence." />
-                </ul>
-              </CardContent>
-            </Card>
+            {/* Printing & Design Services */}
+            <div className="space-y-6">
+                <div className="flex items-center gap-4">
+                    <div className="bg-primary/10 p-3 rounded-full"><Printer className="h-6 w-6 text-primary" /></div>
+                    <h2 className="text-3xl font-bold">Printing & Design Services</h2>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <Card>
+                        <CardHeader><CardTitle className="text-lg flex items-center gap-2"><ShoppingBag/>Business Materials</CardTitle></CardHeader>
+                        <CardContent><p className="text-sm text-muted-foreground">Visiting cards, bill books, letterheads, timesheets, and vouchers.</p></CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader><CardTitle className="text-lg flex items-center gap-2"><Paintbrush/>Creative Design</CardTitle></CardHeader>
+                        <CardContent><p className="text-sm text-muted-foreground">High-quality printing, cloth printing, and professional graphic design.</p></CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader><CardTitle className="text-lg flex items-center gap-2"><Screen/>Digital Presence</CardTitle></CardHeader>
+                        <CardContent><p className="text-sm text-muted-foreground">Web design, development, and social media marketing solutions.</p></CardContent>
+                    </Card>
+                </div>
+            </div>
 
-          </div>
-            <div className="text-center mt-16">
+            <div className="text-center pt-8">
+                <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
+                <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Let us handle the complexities of document clearing and visa services so you can focus on what matters most.</p>
                 <Button size="lg" asChild>
                     <Link href="/#contact">Contact Us for a Consultation</Link>
                 </Button>
             </div>
+          </div>
         </section>
       </main>
     </div>
