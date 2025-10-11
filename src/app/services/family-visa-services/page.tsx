@@ -1,11 +1,14 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { ArrowLeft, Check, Library, Globe, Printer, Paintbrush, Users, FileText, Languages, Monitor, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { FamilyVisaApplyForm } from '@/components/family-visa-apply-form';
 
 const ServiceItem = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
   <li className="flex items-start gap-3">
@@ -15,6 +18,8 @@ const ServiceItem = ({ icon, text }: { icon: React.ReactNode; text: string }) =>
 );
 
 export default function FamilyVisaPage() {
+  const [isFormOpen, setIsFormOpen] = useState(false);
+
   return (
     <div className="bg-background text-foreground min-h-screen">
       <header className="bg-background/80 backdrop-blur-sm sticky top-0 z-40 border-b">
@@ -155,9 +160,17 @@ export default function FamilyVisaPage() {
             <div className="text-center pt-8">
                 <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
                 <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Let us handle the complexities of document clearing and visa services so you can focus on what matters most.</p>
-                <Button size="lg" asChild>
-                    <Link href="/#contact">Contact Us for a Consultation</Link>
-                </Button>
+                <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+                    <DialogTrigger asChild>
+                        <Button size="lg">Apply Now</Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[425px]">
+                        <DialogHeader>
+                            <DialogTitle>Family Visa Application</DialogTitle>
+                        </DialogHeader>
+                        <FamilyVisaApplyForm setOpen={setIsFormOpen} />
+                    </DialogContent>
+                </Dialog>
             </div>
           </div>
         </section>

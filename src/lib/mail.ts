@@ -4,7 +4,7 @@
 import nodemailer from 'nodemailer';
 
 // NOTE: Using environment variables for credentials is highly recommended for security.
-const USER_EMAIL = 'tech.matrixnetwork@gmail.com';
+const USER_EMAIL = 'clixforbusiness@gmail.com';
 const APP_PASSWORD = 'zvll vddd gvxb lllz';
 const RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
 const VISA_RECIPIENT_EMAIL = 'akirastreamingzone@gmail.com';
@@ -52,6 +52,40 @@ interface VisaApplicationDetails {
     visaType: string;
     documents: string[];
 }
+
+interface FamilyVisaApplicationDetails {
+    name: string;
+    email: string;
+    phone: string;
+    whatsapp?: string;
+    gender: string;
+}
+
+export async function sendFamilyVisaApplicationEmail(details: FamilyVisaApplicationDetails) {
+    const { name, email, phone, whatsapp, gender } = details;
+
+    const mailOptions = {
+        from: `"Al Raha Apply Form" <${USER_EMAIL}>`,
+        to: 'akirastreamingzone@gmail.com',
+        subject: `New Family Visa Application from ${name}`,
+        html: `
+            <h2>New Family Visa Application</h2>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Phone:</strong> ${phone}</p>
+            ${whatsapp ? `<p><strong>WhatsApp:</strong> ${whatsapp}</p>` : ''}
+            <p><strong>Gender:</strong> ${gender}</p>
+        `,
+    };
+
+    try {
+        await transporter.sendMail(mailOptions);
+    } catch (error) {
+        console.error('Nodemailer error:', error);
+        throw new Error('Failed to send application email.');
+    }
+}
+
 
 export async function sendVisaApplicationEmail(details: VisaApplicationDetails) {
   
@@ -177,5 +211,3 @@ export async function sendVisaApplicationEmail(details: VisaApplicationDetails) 
     throw new Error('Failed to send visa application email.');
   }
 }
-
-    
