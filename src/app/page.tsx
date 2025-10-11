@@ -50,22 +50,16 @@ const Footer = () => (
                 <div className="space-y-4">
                     <h4 className="font-semibold text-lg">Services</h4>
                     <ul className="space-y-2 text-sm">
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Documents Clearing</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Professional Pro Services</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Web Development</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Certificate Attestation</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Pro Services</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Our Services</Link></li>
+                        <li><Link href="/services/family-visa-services" className="text-gray-600 dark:text-gray-400 hover:text-primary">Family Visa Services</Link></li>
+                        <li><Link href="/services/business-setup" className="text-gray-600 dark:text-gray-400 hover:text-primary">Business Setup</Link></li>
                     </ul>
                 </div>
                 <div className="space-y-4">
                     <h4 className="font-semibold text-lg">Company</h4>
                     <ul className="space-y-2 text-sm">
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">About Us</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Our Team</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Careers</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Blog</Link></li>
-                        <li><Link href="#" className="text-gray-600 dark:text-gray-400 hover:text-primary">Contact</Link></li>
+                        <li><Link href="/about" className="text-gray-600 dark:text-gray-400 hover:text-primary">About Us</Link></li>
+                        <li><Link href="#contact" className="text-gray-600 dark:text-gray-400 hover:text-primary">Contact</Link></li>
+                         <li><Link href="/testimonials" className="text-gray-600 dark:text-gray-400 hover:text-primary">Testimonials</Link></li>
                     </ul>
                 </div>
                 <div className="space-y-4">
@@ -341,3 +335,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
