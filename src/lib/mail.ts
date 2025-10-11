@@ -76,7 +76,7 @@ export async function sendFamilyVisaApplicationEmail(details: FamilyVisaApplicat
     <body style="font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4;">
         <div style="max-width: 600px; margin: auto; background: #fff; padding: 20px; border-top: 3px solid #007bff;">
             <div style="text-align: center; margin-bottom: 20px;">
-                <img src="https://i.ibb.co/3fd6j9w/check-icon.png" alt="Success" style="width: 50px; height: 50px;">
+                <img src="https://i.ibb.co/1YfgbrVk/images-3.png" alt="Success" style="width: 50px; height: 50px;">
                 <h2 style="font-size: 24px; color: #333;">A new application has been submitted</h2>
             </div>
             <hr style="border: none; border-top: 1px solid #eee;">
