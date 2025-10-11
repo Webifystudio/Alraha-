@@ -32,7 +32,7 @@ const staticServices: Service[] = [
         id: '2',
         title: 'Business Setup',
         description: 'Complete business setup services in Dubai and across the UAE, including Free Zones and DED.',
-        imageUrl: 'https://i.ibb.co/yBNt1g3/business-setup.jpg'
+        imageUrl: 'https://i.ibb.co/dwG1g6D0/images-41.jpg'
     }
 ];
 
@@ -303,3 +303,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

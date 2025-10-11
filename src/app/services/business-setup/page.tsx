@@ -50,7 +50,7 @@ export default function BusinessSetupPage() {
         {/* Hero Section */}
         <section className="relative h-[40vh] md:h-[50vh] flex items-center justify-center text-center px-4">
           <Image
-            src="https://i.ibb.co/yBNt1g3/business-setup.jpg"
+            src="https://i.ibb.co/dwG1g6D0/images-41.jpg"
             alt="Dubai Skyline"
             layout="fill"
             objectFit="cover"
@@ -159,3 +159,5 @@ export default function BusinessSetupPage() {
     </div>
   );
 }
+
+    
